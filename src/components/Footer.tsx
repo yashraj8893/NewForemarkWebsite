@@ -8,6 +8,7 @@ const services = [
   { label: 'Business Automation', href: '/services/business-automation' },
 ];
 const company = [
+  { label: 'Products', href: '/products' },
   { label: 'Projects', href: '/projects' },
   { label: 'About Us', href: '/about' },
   { label: 'Careers', href: '/careers' },

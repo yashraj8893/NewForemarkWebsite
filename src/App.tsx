@@ -1,4 +1,4 @@
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import Footer from './components/Footer';
 import TargetCursor from './components/TargetCursor';
@@ -15,7 +15,27 @@ const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const CareersPage = lazy(() => import('./pages/Careers'));
 const JobDetail = lazy(() => import('./pages/JobDetail'));
 const ContactPage = lazy(() => import('./pages/Contact'));
-const SovereignCounselPage = lazy(() => import('./pages/SovereignCounsel'));
+const ProductsPage = lazy(() => import('./pages/Products'));
+const StayEaseLayout = lazy(() => import('./pages/stayease/StayEaseLayout'));
+const StayEaseOverview = lazy(() => import('./pages/stayease/StayEaseOverview'));
+const StayEaseFeatures = lazy(() => import('./pages/stayease/StayEaseFeatures'));
+const StayEasePricing = lazy(() => import('./pages/stayease/StayEasePricing'));
+const StayEaseContact = lazy(() => import('./pages/stayease/StayEaseContact'));
+/* Temporarily disabled for deployment — re-enable when launching Society & Lawyer Firm products
+const ProductSubLayout = lazy(() =>
+  import('./components/products/SaaSProductPrimitives').then((m) => ({
+    default: m.ProductSubLayout,
+  }))
+);
+const SocietyOverview = lazy(() => import('./pages/society/SocietyOverview'));
+const SocietyFeatures = lazy(() => import('./pages/society/SocietyFeatures'));
+const SocietyPricing = lazy(() => import('./pages/society/SocietyPricing'));
+const SocietyContact = lazy(() => import('./pages/society/SocietyContact'));
+const SovereignOverview = lazy(() => import('./pages/sovereign/SovereignOverview'));
+const SovereignFeatures = lazy(() => import('./pages/sovereign/SovereignFeatures'));
+const SovereignPricing = lazy(() => import('./pages/sovereign/SovereignPricing'));
+const SovereignContact = lazy(() => import('./pages/sovereign/SovereignContact'));
+*/
 const AboutPage = lazy(() => import('./pages/About'));
 const AssociateProgramPage = lazy(() => import('./pages/AssociateProgram'));
 const BlogPage = lazy(() => import('./pages/Blog'));
@@ -38,6 +58,38 @@ const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ] as const;
+
+// Active SaaS products in the Products dropdown
+const productMenuItems: {
+  title: string;
+  subtitle: string;
+  href: string;
+  external?: boolean;
+}[] = [
+  {
+    title: 'InvoiceHub',
+    subtitle: 'GST billing, inventory & field sales',
+    href: 'https://invoicehub-website.vercel.app/',
+    external: true,
+  },
+  {
+    title: 'StayEase',
+    subtitle: 'PG, hostel & co-living management',
+    href: '/products/stayease',
+  },
+  /* Temporarily hidden for initial deployment
+  {
+    title: 'Society Management',
+    subtitle: 'RWA billing, gate security & accounts',
+    href: '/products/society-management',
+  },
+  {
+    title: 'Lawyer Firm Management',
+    subtitle: 'Case diary, cause lists & firm billing',
+    href: '/products/lawyer-firm-management',
+  },
+  */
+];
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -66,18 +118,18 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="relative z-50 flex items-center justify-between px-4 sm:px-8 md:px-16 py-6 sm:py-8 pointer-events-auto max-w-[1280px] mx-auto w-full">
-        <Link to="/" className="flex flex-col cursor-pointer cursor-target z-50 -ml-2">
-          <img loading="lazy" decoding="async" src="/Foremark_Logo_-removebg-preview.png" alt="Foremark" className="h-10 md:h-12 w-auto object-contain" />
+      <nav className="relative z-50 flex items-center justify-between px-6 py-5 sm:py-6 pointer-events-auto max-w-7xl mx-auto w-full">
+        <Link to="/" className="flex flex-col cursor-pointer cursor-target z-50 shrink-0">
+          <img loading="lazy" decoding="async" src="/Foremark_Logo_-removebg-preview.png" alt="Foremark" className="h-10 md:h-11 w-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}
-        <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-8 text-[#4b453f] text-[13px] font-medium w-max px-7 py-2.5 rounded-full border border-[#ebe5df] bg-white/90 backdrop-blur-xl shadow-lg shadow-black/[0.04]">
+        <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-7 text-[#4b453f] text-[13px] font-medium w-max px-7 py-2.5 rounded-full border border-[#ebe5df] bg-white/95 backdrop-blur-xl shadow-lg shadow-black/[0.04]">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               to={link.href}
-              className="hover:text-portfolio-gold transition-colors cursor-target"
+              className="hover:text-portfolio-gold transition-colors whitespace-nowrap cursor-target"
             >
               {link.label}
             </Link>
@@ -85,22 +137,56 @@ const Navbar = () => {
 
           {/* Dropdown for Products */}
           <div className="relative group">
-            <button className="flex items-center gap-1 hover:text-portfolio-gold transition-colors py-1 cursor-target">
+            <Link to="/products" className="flex items-center gap-1 hover:text-portfolio-gold transition-colors py-1 whitespace-nowrap cursor-target">
               Products <ChevronDown size={13} className="group-hover:rotate-180 transition-transform duration-300" />
-            </button>
-            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-[340px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none group-hover:pointer-events-auto">
-              <div className="bg-white border border-portfolio-gold/35 rounded-2xl p-3 shadow-2xl backdrop-blur-xl relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#ea7008]/40 before:to-transparent">
-                <Link to="/sovereign-counsel" className="flex flex-col p-4 rounded-xl hover:bg-portfolio-gold/10 transition-colors group/item cursor-target">
-                  <span className="text-[#121110] font-bold text-sm mb-1 group-hover/item:text-portfolio-gold transition-colors font-display">Sovereign Counsel</span>
-                  <span className="text-portfolio-muted text-xs leading-relaxed">Case Management web app for Law firms</span>
+            </Link>
+            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-[360px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none group-hover:pointer-events-auto">
+              <div className="bg-white border border-portfolio-gold/35 rounded-2xl p-2.5 shadow-2xl backdrop-blur-xl relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#ea7008]/40 before:to-transparent flex flex-col gap-1 max-h-[75vh] overflow-y-auto">
+                {productMenuItems.map((product) =>
+                  product.external ? (
+                    <a
+                      key={product.href}
+                      href={product.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-col px-3.5 py-2.5 rounded-xl hover:bg-portfolio-gold/10 transition-colors group/item cursor-target"
+                    >
+                      <span className="text-[#121110] font-semibold text-sm mb-0.5 group-hover/item:text-portfolio-gold transition-colors font-display">
+                        {product.title}
+                      </span>
+                      <span className="text-portfolio-muted text-xs leading-snug">
+                        {product.subtitle}
+                      </span>
+                    </a>
+                  ) : (
+                    <Link
+                      key={product.href}
+                      to={product.href}
+                      className="flex flex-col px-3.5 py-2.5 rounded-xl hover:bg-portfolio-gold/10 transition-colors group/item cursor-target"
+                    >
+                      <span className="text-[#121110] font-semibold text-sm mb-0.5 group-hover/item:text-portfolio-gold transition-colors font-display">
+                        {product.title}
+                      </span>
+                      <span className="text-portfolio-muted text-xs leading-snug">
+                        {product.subtitle}
+                      </span>
+                    </Link>
+                  )
+                )}
+                <Link
+                  to="/products"
+                  className="px-3.5 py-2.5 mt-0.5 border-t border-[#ebe5df] text-xs font-semibold text-[#5c544d] hover:text-portfolio-gold transition-colors flex items-center justify-between whitespace-nowrap cursor-target"
+                >
+                  <span>View all products</span>
+                  <span>→</span>
                 </Link>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 z-50">
-          <Link to="/contact" className="hidden md:inline-flex text-white bg-[#121110] hover:bg-[#252320] text-[11px] font-mono font-bold uppercase tracking-[0.18em] px-6 py-2.5 rounded-full transition-all cursor-target shadow-[0_4px_20px_rgba(0,0,0,0.18)] border border-[#121110] hover:scale-[1.02]">
+        <div className="flex items-center gap-4 z-50 shrink-0">
+          <Link to="/contact" className="hidden md:inline-flex items-center justify-center whitespace-nowrap text-white bg-[#121110] hover:bg-[#252320] text-[11px] font-mono font-bold uppercase tracking-[0.16em] px-5 py-2.5 rounded-full transition-all cursor-target shadow-[0_4px_20px_rgba(0,0,0,0.18)] border border-[#121110] hover:scale-[1.02]">
             Contact us
           </Link>
 
@@ -122,9 +208,9 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[60] bg-white/98 backdrop-blur-2xl flex flex-col items-center justify-center pt-20 pb-10 px-8 text-[#121110]"
+            className="fixed inset-0 z-[60] bg-white/98 backdrop-blur-2xl flex flex-col items-center justify-start overflow-y-auto pt-20 pb-12 px-8 text-[#121110]"
           >
-            <div className="flex flex-col items-center gap-8 text-xl font-bold tracking-tight">
+            <div className="flex flex-col items-center gap-6 text-lg sm:text-xl font-bold tracking-tight text-center">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
@@ -138,12 +224,35 @@ const Navbar = () => {
               <div className="w-12 h-px bg-black/10 my-2" />
               <span className="text-sm font-semibold text-portfolio-muted uppercase tracking-widest">Products</span>
               <Link
-                to="/sovereign-counsel"
+                to="/products"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="hover:text-portfolio-gold transition-colors cursor-target"
               >
-                Sovereign Counsel
+                All Products
               </Link>
+              {productMenuItems.map((product) =>
+                product.external ? (
+                  <a
+                    key={product.href}
+                    href={product.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="hover:text-portfolio-gold transition-colors cursor-target"
+                  >
+                    {product.title}
+                  </a>
+                ) : (
+                  <Link
+                    key={product.href}
+                    to={product.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="hover:text-portfolio-gold transition-colors cursor-target"
+                  >
+                    {product.title}
+                  </Link>
+                )
+              )}
               <Link
                 to="/associate-program"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -205,7 +314,51 @@ function App() {
             <Route path="/careers" element={<CareersPage />} />
             <Route path="/careers/:slug" element={<JobDetail />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/sovereign-counsel" element={<SovereignCounselPage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/products/stayease" element={<StayEaseLayout />}>
+              <Route index element={<StayEaseOverview />} />
+              <Route path="features" element={<StayEaseFeatures />} />
+              <Route path="pricing" element={<StayEasePricing />} />
+              <Route path="contact" element={<StayEaseContact />} />
+              <Route path="*" element={<Navigate to="/products/stayease" replace />} />
+            </Route>
+            {/* Temporarily disabled for deployment — Society Management & Lawyer Firm Management
+            <Route
+              path="/products/society-management"
+              element={
+                <ProductSubLayout
+                  productName="Society Management Solution"
+                  productTag="Housing Society & RWA SaaS"
+                  basePath="/products/society-management"
+                />
+              }
+            >
+              <Route index element={<SocietyOverview />} />
+              <Route path="features" element={<SocietyFeatures />} />
+              <Route path="pricing" element={<SocietyPricing />} />
+              <Route path="contact" element={<SocietyContact />} />
+              <Route path="*" element={<Navigate to="/products/society-management" replace />} />
+            </Route>
+            <Route
+              path="/products/lawyer-firm-management"
+              element={
+                <ProductSubLayout
+                  productName="Lawyer Firm Management Solution"
+                  productTag="Digital Case Diary & Practice SaaS"
+                  basePath="/products/lawyer-firm-management"
+                />
+              }
+            >
+              <Route index element={<SovereignOverview />} />
+              <Route path="features" element={<SovereignFeatures />} />
+              <Route path="pricing" element={<SovereignPricing />} />
+              <Route path="contact" element={<SovereignContact />} />
+              <Route path="*" element={<Navigate to="/products/lawyer-firm-management" replace />} />
+            </Route>
+            <Route path="/society-management" element={<Navigate to="/products/society-management" replace />} />
+            <Route path="/lawyer-firm-management" element={<Navigate to="/products/lawyer-firm-management" replace />} />
+            */}
+            <Route path="/stayease" element={<Navigate to="/products/stayease" replace />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/associate-program" element={<AssociateProgramPage />} />
             <Route path="/blog" element={<BlogPage />} />

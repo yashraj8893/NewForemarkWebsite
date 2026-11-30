@@ -29,6 +29,7 @@ const WhatsappIcon = ({ size = 18 }: { size?: number }) => (
 );
 
 const serviceOptions = [
+  { value: 'invoice-hub', label: 'InvoiceHub SaaS Demo & Licensing' },
   { value: 'website-software-development', label: 'Website & Software Development' },
   { value: 'cloud-hosting', label: 'Web Servers & Hosting' },
   { value: 'business-automation', label: 'Business Automation' },

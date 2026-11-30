@@ -1,6 +1,6 @@
 import { usePauseOffscreenAnimations } from '../hooks/usePauseOffscreenAnimations';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, BedDouble, Mail, MessageSquare, Receipt } from 'lucide-react';
 import { HeroAbstractLines } from '../components/HeroAbstractLines';
 import ServicesGrid from '../components/ServicesGrid';
 import { FAQSection } from '../components/FAQSection';
@@ -141,6 +141,135 @@ const Hero = () => {
     </section>
   );
 };
+
+const homeProducts: {
+  title: string;
+  category: string;
+  description: string;
+  href: string;
+  external?: boolean;
+  icon: typeof Receipt;
+}[] = [
+  {
+    title: 'InvoiceHub',
+    category: 'GST Billing & Field Sales',
+    description:
+      'Multi-company GST invoicing portal with keyboard-fast billing, Salesman Mobile App order sync, van loading lists, and GSTR-1 / 3B exports.',
+    href: 'https://invoicehub-website.vercel.app/',
+    external: true,
+    icon: Receipt,
+  },
+  {
+    title: 'StayEase',
+    category: 'PG & Hostel Management',
+    description:
+      'Rooms, monthly rent, photo-based maintenance issues, and 5-document tenant KYC managed across an Owner Web Panel and Tenant Mobile App.',
+    href: '/products/stayease',
+    icon: BedDouble,
+  },
+  /* Temporarily hidden for initial deployment
+  {
+    title: 'Society Management',
+    category: 'Housing Society & RWA',
+    description:
+      'Guard App, Resident App, and Committee Dashboard for gate entries, monthly maintenance billing, complaint SLAs, and transparent RWA accounting.',
+    href: '/products/society-management',
+    icon: Building2,
+  },
+  {
+    title: 'Lawyer Firm Management',
+    category: 'Digital Case Diary',
+    description:
+      'Track court hearing dates, morning cause lists, encrypted case files, associate tasks, and client retainer billing in one searchable chamber board.',
+    href: '/products/lawyer-firm-management',
+    icon: Scale,
+  },
+  */
+];
+
+const ProductsSection = () => (
+  <section id="products" className="py-16 sm:py-24 md:py-28">
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 sm:mb-16 gap-6">
+      <div>
+        <span className="text-portfolio-gold text-xs font-semibold uppercase tracking-widest block mb-4 sm:mb-6">
+          Our Products
+        </span>
+        <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-display tracking-tight text-[#121110] leading-tight">
+          SaaS products built for <br /> everyday operations
+        </h2>
+      </div>
+      <Link
+        to="/products"
+        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#5c544d] hover:text-portfolio-gold transition-colors font-mono cursor-target shrink-0"
+      >
+        View all products <ArrowUpRight size={15} />
+      </Link>
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {homeProducts.map((product, i) => {
+        const Icon = product.icon;
+        const cardClass =
+          'group h-full rounded-3xl bg-white border border-[#ebe5df] hover:border-portfolio-gold/55 p-7 sm:p-9 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_35px_rgba(234,112,8,0.1)] transition-all duration-300 flex flex-col justify-between cursor-target';
+        const cardBody = (
+          <>
+            <div>
+              <div className="flex items-center justify-between gap-4 mb-6">
+                <div className="w-11 h-11 rounded-xl bg-[#faf8f5] border border-[#ebe5df] flex items-center justify-center text-[#ea7008] group-hover:bg-[#ea7008] group-hover:text-white group-hover:border-[#ea7008] transition-all duration-300">
+                  <Icon size={19} />
+                </div>
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#8a8077]">
+                  {product.category}
+                </span>
+              </div>
+
+              <h3 className="text-xl sm:text-2xl font-bold font-display text-[#121110] group-hover:text-portfolio-gold transition-colors mb-3 tracking-tight">
+                {product.title}
+              </h3>
+
+              <p className="text-[#5c544d] text-sm sm:text-base leading-relaxed mb-7">
+                {product.description}
+              </p>
+            </div>
+
+            <div className="pt-5 border-t border-[#f0ece7] flex items-center justify-between text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#5c544d] group-hover:text-portfolio-gold transition-colors">
+              <span>Explore Product</span>
+              <ArrowUpRight
+                size={16}
+                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              />
+            </div>
+          </>
+        );
+
+        return (
+          <motion.div
+            key={product.href}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6, delay: i * 0.06, ease: [0.21, 0.45, 0.32, 0.9] }}
+          >
+            {product.external ? (
+              <a
+                href={product.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cardClass}
+              >
+                {cardBody}
+              </a>
+            ) : (
+              <Link to={product.href} className={cardClass}>
+                {cardBody}
+              </Link>
+            )}
+          </motion.div>
+        );
+      })}
+    </div>
+  </section>
+);
 
 const CuratedWork = () => (
   <section id="projects" className="py-16 sm:py-24 md:py-32">
@@ -481,6 +610,7 @@ const Home = () => {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10">
         <MissionSection />
         <ServicesGrid />
+        <ProductsSection />
         <CuratedWork />
         <TestimonialsSection />
         <FAQSection />
