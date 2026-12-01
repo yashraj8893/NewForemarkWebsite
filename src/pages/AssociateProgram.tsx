@@ -62,7 +62,7 @@ const AssociateProgramPage = () => {
           className="flex flex-col sm:flex-row items-start sm:items-center gap-6"
         >
           <a 
-            href="https://wa.me/918605671941"
+            href="https://wa.me/917666809812"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 bg-portfolio-gold text-white text-sm font-bold uppercase tracking-widest px-8 py-3 rounded-full hover:bg-portfolio-gold/90 transition-all cursor-target group shadow-lg shadow-portfolio-gold/20"
@@ -70,9 +70,6 @@ const AssociateProgramPage = () => {
             <MessageCircle size={16} />
             Join on WhatsApp
           </a>
-          <div className="flex items-center text-sm text-portfolio-muted font-medium border border-[#e5e0da] bg-white px-8 py-3 rounded-full cursor-target shadow-sm">
-            Message us at <span className="text-[#121110] font-bold ml-1">+91 86056 71941</span>
-          </div>
         </motion.div>
       </div>
 
@@ -268,7 +265,7 @@ const AssociateProgramPage = () => {
           Message us on WhatsApp and we'll set everything up in minutes.
         </p>
         <a 
-          href="https://wa.me/918605671941"
+          href="https://wa.me/917666809812"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 bg-portfolio-gold text-white text-sm font-bold uppercase tracking-widest px-8 py-3 rounded-full hover:bg-portfolio-gold/90 transition-all cursor-target group mb-12 shadow-lg shadow-portfolio-gold/20"
@@ -281,7 +278,7 @@ const AssociateProgramPage = () => {
           <span className="hidden md:block w-1 h-1 rounded-full bg-portfolio-dark/20"></span>
           <span>Mumbai, India</span>
           <span className="hidden md:block w-1 h-1 rounded-full bg-portfolio-dark/20"></span>
-          <span>+91 86056 71941</span>
+          <span>+91 76668 09812</span>
         </div>
         <p className="text-sm text-portfolio-muted mt-6 italic">
           Payment settled on client payment receipt. No experience needed. IST hours.

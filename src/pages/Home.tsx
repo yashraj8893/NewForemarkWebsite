@@ -13,30 +13,24 @@ import { ProjectCTA } from '../components/ProjectCTA';
 const curatedProjects = [
   {
     title: "Nappa Dori",
-    category: "LUXURY E-COMMERCE",
     desc: "A high-concurrency digital flagship engineered with sub-second page transitions, global currency routing, and bespoke headless checkout architecture.",
     client: "Nappa Dori",
-    date: "2024",
     stack: ["React", "Headless Commerce", "Edge Routing"],
     image: "/projects/project1.webp",
     accent: "#4a3728"
   },
   {
     title: "Regius Care",
-    category: "HEALTHCARE PLATFORM",
     desc: "Enterprise health operations portal designed for complex clinical workflows, secure patient records, and real-time operational telemetry.",
     client: "Regius Care",
-    date: "2024",
     stack: ["Full-Stack", "Cloud SQL", "Automated Ops"],
     image: "/projects/project11.webp",
     accent: "#b45309"
   },
   {
     title: "PDR",
-    category: "ARCHITECTURAL PORTFOLIO",
     desc: "A minimalist digital presence featuring fluid spatial transitions, curated typography, and responsive media delivery pipelines.",
     client: "PDR",
-    date: "2024",
     stack: ["Interactive UI", "Performance", "SSR"],
     image: "/projects/project9.webp",
     accent: "#1e3a8a"
@@ -313,13 +307,6 @@ const CuratedWork = () => (
 
           {/* Content */}
           <div className="flex flex-col justify-center lg:[direction:ltr]">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-portfolio-gold font-bold font-mono px-2.5 py-0.5 rounded-full border border-portfolio-gold/25 bg-portfolio-gold/5">
-                {p.category}
-              </span>
-              <span className="text-[11px] font-mono text-[#6b635b]">{p.date}</span>
-            </div>
-
             <h3 className="text-2xl md:text-4xl font-bold font-display tracking-tight mb-4 text-[#121110]">
               {p.title}
             </h3>
