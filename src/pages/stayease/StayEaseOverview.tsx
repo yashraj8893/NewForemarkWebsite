@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   Banknote,
   BedDouble,
@@ -19,6 +18,7 @@ import { SEO } from '../../components/SEO';
 
 import addTenantImg from '../../assets/stayease/add-tenant.png';
 import loginScreensImg from '../../assets/stayease/login-screens.png';
+import ownerDashboardHeroImg from '../../assets/stayease/owner-dashboard-hero.png';
 import ownerDashboardImg from '../../assets/stayease/owner-dashboard.png';
 import rentTrackingImg from '../../assets/stayease/rent-tracking.png';
 import roomManagementImg from '../../assets/stayease/room-management.png';
@@ -31,7 +31,6 @@ type RoleTab = 'owner' | 'tenant';
 interface WorkflowStep {
   title: string;
   subtitle: string;
-  caption: string;
   src: string;
   alt: string;
 }
@@ -39,29 +38,25 @@ interface WorkflowStep {
 const ownerSteps: WorkflowStep[] = [
   {
     title: 'Monitor daily occupancy',
-    subtitle: 'See active tenants, vacant rooms, and pending rent at a glance.',
-    caption: 'Owner Dashboard — Active tenants, vacant rooms, rent totals, and open tickets.',
+    subtitle: 'See active tenants, vacant beds & due totals.',
     src: ownerDashboardImg,
     alt: 'StayEase Owner Dashboard screen showing 18 total tenants, 4 rooms available, ₹54,000 collected, room availability, and recent issues',
   },
   {
     title: 'Assign rooms & beds',
-    subtitle: 'Check floor-by-floor bed availability with one-tap room assignment.',
-    caption: 'Room Management — Floor-by-floor view across Single, 2-Sharing, and 3-Sharing beds.',
+    subtitle: 'View floor-wise beds with one-tap assignment.',
     src: roomManagementImg,
     alt: 'StayEase Room Management screen displaying Ground, 1st, and 2nd floor rooms with vacant Assign buttons',
   },
   {
     title: 'Track Razorpay & cash rent',
-    subtitle: 'Reconcile online and offline rent payments and send due reminders.',
-    caption: 'Rent Tracking — Online Razorpay payments and offline cash records in one ledger.',
+    subtitle: 'Reconcile Razorpay & cash rent with reminders.',
     src: rentTrackingImg,
     alt: 'StayEase Rent Tracking ledger with expected vs collected totals, monthly bar chart, payment split, and Remind buttons',
   },
   {
     title: 'Onboard tenants & logins',
-    subtitle: 'Set room rent, deposit, and tenant login credentials in one form.',
-    caption: 'Add New Tenant — Assign a vacant bed and generate the tenant’s login credentials.',
+    subtitle: 'Set rent, deposit & login credentials together.',
     src: addTenantImg,
     alt: 'StayEase Add New Tenant form showing personal details, room rent setup, login credentials, and vacant room preview',
   },
@@ -70,29 +65,25 @@ const ownerSteps: WorkflowStep[] = [
 const tenantSteps: WorkflowStep[] = [
   {
     title: 'Role-based sign-in',
-    subtitle: 'Switch between tenant and owner login using owner-issued credentials.',
-    caption: 'Sign In — Tenants sign in with owner-set credentials; owners use manager email.',
+    subtitle: 'Switch between tenant and owner sign-in roles.',
     src: loginScreensImg,
     alt: 'StayEase Tenant and PG Owner mobile sign-in screens side by side',
   },
   {
     title: 'Check dues & notices',
-    subtitle: 'View monthly rent status, room details, and PG announcements.',
-    caption: 'Tenant Home — Current rent due card, shortcuts, notices, and payment receipts.',
+    subtitle: 'View monthly rent, room info & PG notices.',
     src: tenantHomeImg,
     alt: 'StayEase Tenant Home mobile screens showing June rent due, Pay via Razorpay, Mark as Paid Offline, quick actions, and PG notices',
   },
   {
     title: 'Pay rent online or offline',
-    subtitle: 'Pay via Razorpay UPI and cards or log cash for owner confirmation.',
-    caption: 'Pay Rent — Clear ₹6,000 summary with Razorpay online or Cash / Offline mode.',
+    subtitle: 'Pay via Razorpay or log offline cash payment.',
     src: tenantPayRentImg,
     alt: 'StayEase Pay Rent mobile screen showing Razorpay UPI/cards and Cash Offline options with itemized summary',
   },
   {
     title: 'Raise issues & upload KYC',
-    subtitle: 'Submit repair photos and track Aadhaar, Police NOC, and agreement status.',
-    caption: 'Issues & Docs — Log repair photos and track KYC verification status.',
+    subtitle: 'Send repair photos and track KYC status.',
     src: tenantIssuesImg,
     alt: 'StayEase Issues mobile screen showing Raise New Issue form with photo attach and active repair tickets',
   },
@@ -270,9 +261,9 @@ const StayEaseOverview = () => {
           </div>
         </div>
 
-        {/* Wide Browser Showcase Window */}
+        {/* Crisp Full-Aspect Browser Showcase Window */}
         <div className="max-w-7xl mx-auto px-6">
-          <div className="rounded-2xl bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden">
+          <div className="rounded-2xl bg-[#0F131E] border border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden">
             <div className="bg-[#F8FAFC] border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
@@ -283,9 +274,11 @@ const StayEaseOverview = () => {
               <span className="text-xs font-medium text-slate-400">Owner Dashboard</span>
             </div>
             <img
-              src={ownerDashboardImg}
+              src={ownerDashboardHeroImg}
               alt="StayEase Owner Dashboard showing 18 total tenants, 4 rooms available out of 14, ₹54,000 collected, room availability, and recent issues"
-              className="w-full h-[280px] sm:h-[440px] lg:h-[540px] object-cover object-top block"
+              loading="eager"
+              decoding="sync"
+              className="w-full h-auto object-contain block"
             />
           </div>
         </div>
@@ -341,116 +334,101 @@ const StayEaseOverview = () => {
       {/* ─── 2. Interactive 2-Column Numbered Workflow Showcase ──────────────── */}
       <section
         id="product-screens"
-        className="py-14 sm:py-20 bg-[#FAF9F6] border-b border-slate-200 scroll-mt-16"
+        className="bg-[#FAF9F6] border-b border-slate-200 scroll-mt-16"
       >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div className="max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-orange-600 mb-2">
-                App Walkthrough
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 tracking-tight leading-tight">
-                See the StayEase workflow step by step
-              </h2>
-            </div>
-
-            {/* Clean Role Toggle */}
-            <div
-              role="tablist"
-              aria-label="Select StayEase role workflow"
-              className="inline-flex p-1 rounded-xl bg-white border border-slate-200 shadow-xs self-start"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeRole === 'owner'}
-                onClick={() => handleRoleChange('owner')}
-                className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-target ${
-                  activeRole === 'owner'
-                    ? 'bg-orange-600 text-white font-semibold shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
+        <div className="max-w-6xl mx-auto px-6 py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Column: Switcher, Editorial Heading & 4 Numbered Steps */}
+            <div className="lg:col-span-5">
+              <div
+                role="tablist"
+                aria-label="Select StayEase role workflow"
+                className="inline-flex p-1 rounded-xl bg-white border border-slate-200 shadow-xs mb-6"
               >
-                PG Owner Web Panel
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeRole === 'tenant'}
-                onClick={() => handleRoleChange('tenant')}
-                className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-target ${
-                  activeRole === 'tenant'
-                    ? 'bg-orange-600 text-white font-semibold shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Tenant Mobile App
-              </button>
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-12 gap-10 items-center py-6 sm:py-8">
-            {/* Left Column: Clickable/Hoverable Numbered Steps */}
-            <div className="lg:col-span-6">
-              {stepsList.map((step, idx) => {
-                const isActive = idx === activeStepIdx;
-                return (
-                  <button
-                    key={step.title}
-                    type="button"
-                    onClick={() => setActiveStepIdx(idx)}
-                    onMouseEnter={() => setActiveStepIdx(idx)}
-                    className={`w-full text-left py-5 flex items-start gap-6 bg-transparent transition-colors cursor-target ${
-                      isActive ? 'border-b-2 border-orange-600' : 'border-b border-slate-200'
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeRole === 'owner'}
+                  onClick={() => handleRoleChange('owner')}
+                  className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-target ${activeRole === 'owner'
+                      ? 'bg-orange-600 text-white font-semibold shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
                     }`}
-                  >
-                    <span
-                      className={`text-xl font-semibold leading-none pt-0.5 shrink-0 tabular-nums ${
-                        isActive ? 'text-orange-600' : 'text-slate-400'
-                      }`}
-                    >
-                      {idx + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <p
-                        className={`text-base tracking-tight ${
-                          isActive ? 'font-bold text-slate-900' : 'font-semibold text-slate-700'
+                >
+                  PG Owner Web Panel
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeRole === 'tenant'}
+                  onClick={() => handleRoleChange('tenant')}
+                  className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-target ${activeRole === 'tenant'
+                      ? 'bg-orange-600 text-white font-semibold shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                >
+                  Tenant Mobile App
+                </button>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-slate-900">
+                {activeRole === 'owner' ? 'Run your PG daily.' : 'Everything in one app.'}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 mt-2 mb-6">
+                Hover over or select a step to preview the live screen.
+              </p>
+
+              <div className="border-t border-slate-200">
+                {stepsList.map((step, idx) => {
+                  const isActive = idx === activeStepIdx;
+                  return (
+                    <button
+                      key={step.title}
+                      type="button"
+                      onClick={() => setActiveStepIdx(idx)}
+                      onMouseEnter={() => setActiveStepIdx(idx)}
+                      className={`w-full text-left py-4 flex items-start gap-4 bg-transparent transition-colors cursor-target ${isActive ? 'border-b-2 border-orange-600' : 'border-b border-slate-200'
                         }`}
+                    >
+                      <span
+                        className={`text-lg font-bold leading-none pt-0.5 shrink-0 tabular-nums ${isActive ? 'text-orange-600' : 'text-slate-400'
+                          }`}
                       >
-                        {step.title}
-                      </p>
-                      <p className="text-sm text-slate-500 mt-1 lg:whitespace-nowrap">
-                        {step.subtitle}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
+                        {idx + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <p
+                          className={`text-base tracking-tight ${isActive ? 'font-semibold text-slate-900' : 'font-medium text-slate-700'
+                            }`}
+                        >
+                          {step.title}
+                        </p>
+                        <p className="text-sm text-slate-500 mt-0.5">{step.subtitle}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Right Column: Clean Medium Screen Preview */}
-            <div className="lg:col-span-6">
-              <div className="max-w-[620px] mx-auto rounded-2xl bg-white border border-slate-200/90 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.16)] overflow-hidden">
-                <div className="bg-[#0F131E] text-white px-4 py-2.5 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-white">{activeStep.title}</span>
-                  <span className="text-slate-400 font-mono">StayEase Live Screen</span>
+            {/* Right Column: Large Crisp Preview Card */}
+            <div className="lg:col-span-7">
+              <div className="max-w-[660px] w-full mx-auto rounded-2xl bg-white border border-slate-200/90 shadow-[0_12px_35px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="bg-[#0F131E] text-white px-5 py-3 flex items-center justify-between text-xs font-medium">
+                  <span>{activeStep.title}</span>
+                  <span className="text-slate-400">
+                    {activeRole === 'owner' ? 'Owner Panel' : 'Tenant App'}
+                  </span>
                 </div>
 
-                <div className="p-3 sm:p-4 bg-[#0B0F19] flex items-center justify-center min-h-[280px] sm:min-h-[380px]">
-                  <motion.img
-                    key={activeStep.src}
-                    src={activeStep.src}
-                    alt={activeStep.alt}
-                    initial={{ opacity: 0.25 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                    className="max-h-[380px] w-auto mx-auto object-contain"
-                  />
-                </div>
-
-                <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 text-center text-xs text-slate-500">
-                  {activeStep.caption}
-                </div>
+                <img
+                  key={activeStep.src}
+                  src={activeStep.src}
+                  alt={activeStep.alt}
+                  loading="eager"
+                  decoding="sync"
+                  className="w-full max-h-[480px] object-contain bg-[#0B0F19] p-2 block"
+                />
               </div>
             </div>
           </div>
@@ -521,19 +499,17 @@ const StayEaseOverview = () => {
             {deploymentPlans.map((plan) => (
               <div
                 key={plan.id}
-                className={`p-7 sm:p-8 rounded-2xl border bg-white flex flex-col justify-between transition-shadow ${
-                  plan.highlight
+                className={`p-7 sm:p-8 rounded-2xl border bg-white flex flex-col justify-between transition-shadow ${plan.highlight
                     ? 'border-orange-500/80 shadow-[0_16px_36px_-14px_rgba(234,88,12,0.15)]'
                     : 'border-slate-200/90 shadow-[0_6px_20px_-8px_rgba(15,23,42,0.06)]'
-                }`}
+                  }`}
               >
                 <div>
                   <span
-                    className={`inline-block text-xs font-medium px-2.5 py-0.5 rounded-md mb-3 ${
-                      plan.highlight
+                    className={`inline-block text-xs font-medium px-2.5 py-0.5 rounded-md mb-3 ${plan.highlight
                         ? 'bg-orange-50 text-orange-700 border border-orange-200'
                         : 'bg-slate-100 text-slate-600'
-                    }`}
+                      }`}
                   >
                     {plan.badge}
                   </span>
@@ -554,11 +530,10 @@ const StayEaseOverview = () => {
 
                 <Link
                   to={`/products/stayease/contact?plan=${plan.id}`}
-                  className={`inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shadow-xs transition-colors w-full sm:w-max cursor-target ${
-                    plan.highlight
+                  className={`inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shadow-xs transition-colors w-full sm:w-max cursor-target ${plan.highlight
                       ? 'bg-orange-600 hover:bg-orange-700 text-white'
                       : 'bg-slate-900 hover:bg-slate-800 text-white'
-                  }`}
+                    }`}
                 >
                   Request Pricing
                 </Link>
@@ -589,18 +564,16 @@ const StayEaseOverview = () => {
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      className={`w-full px-6 py-4 text-left flex items-center justify-between gap-4 transition-colors cursor-target ${
-                        isOpen ? 'bg-slate-50/70' : 'hover:bg-slate-50/50'
-                      }`}
+                      className={`w-full px-6 py-4 text-left flex items-center justify-between gap-4 transition-colors cursor-target ${isOpen ? 'bg-slate-50/70' : 'hover:bg-slate-50/50'
+                        }`}
                     >
                       <span className="text-sm sm:text-base font-semibold text-slate-900">
                         {faq.q}
                       </span>
                       <ChevronDown
                         size={16}
-                        className={`text-slate-400 shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-orange-600' : ''
-                        }`}
+                        className={`text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-orange-600' : ''
+                          }`}
                       />
                     </button>
                     {isOpen && (

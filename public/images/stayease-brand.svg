@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 44" fill="none">
+  <rect x="2" y="2" width="40" height="40" rx="10" fill="#F97316" />
+  <path
+    d="M12.5 31.5h19"
+    stroke="#18181B"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M14.5 31.5V19a1.5 1.5 0 0 1 1.5-1.5h2V14a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 26 14v3.5h2a1.5 1.5 0 0 1 1.5 1.5v12.5"
+    stroke="#18181B"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+  <path d="M18 31.5V17.5M26 31.5V17.5" stroke="#18181B" stroke-width="2" />
+  <path d="M20.5 17h3M20.5 21h3" stroke="#18181B" stroke-width="2" stroke-linecap="round" />
+  <path
+    d="M20 31.5v-3.5a2 2 0 0 1 4 0v3.5"
+    stroke="#18181B"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <text
+    x="52"
+    y="29"
+    fill="#18181B"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="22"
+    font-weight="700"
+    letter-spacing="-0.6"
+  >
+    StayEase
+  </text>
+</svg>
