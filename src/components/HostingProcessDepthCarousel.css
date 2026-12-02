@@ -1,0 +1,413 @@
+.hosting-lifecycle {
+  padding: 72px 0 88px;
+  background: #fff;
+  color: #1a1816;
+  font-family: var(--font-sans);
+}
+
+.hosting-lifecycle *,
+.hosting-lifecycle *::before,
+.hosting-lifecycle *::after {
+  box-sizing: border-box;
+}
+
+.hosting-lifecycle__inner {
+  width: min(100% - 128px, 1280px);
+  margin: 0 auto;
+}
+
+.hosting-lifecycle__intro {
+  max-width: 760px;
+  margin: 0 0 44px;
+}
+
+.hosting-lifecycle__eyebrow {
+  display: block;
+  margin: 0 0 12px;
+  color: #ea7008;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.hosting-lifecycle__intro h2 {
+  max-width: 760px;
+  margin: 0 0 13px;
+  color: #121110;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.hosting-lifecycle__intro p {
+  max-width: 660px;
+  margin: 0;
+  color: #6b635b;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.hosting-lifecycle__list {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.hosting-lifecycle__list::before {
+  position: absolute;
+  z-index: 0;
+  top: 42px;
+  bottom: 42px;
+  left: 32px;
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, #d7b797 0 5px, transparent 5px 12px);
+  content: "";
+}
+
+.hosting-lifecycle__list-item {
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.hosting-lifecycle__list-item:last-child {
+  margin-bottom: 0;
+}
+
+.hosting-lifecycle__list-item:nth-child(even) {
+  width: calc(100% - 24px);
+  margin-left: 24px;
+}
+
+.hosting-lifecycle__card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 138px;
+  padding: 18px 24px 18px 0;
+  border: 1px solid #f0eeeb;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffdfa 0%, #fbf8f3 60%, #f5f0e9 100%);
+  box-shadow: 4px 5px 0 -1px #f4f0ea, 8px 9px 0 -2px #e9e2da, 0 3px 8px rgba(38, 30, 21, .025);
+  transition: transform .24s cubic-bezier(.2, 0, .2, 1), border-color .22s ease, box-shadow .24s ease, background .22s ease;
+}
+
+.hosting-lifecycle__card.is-active,
+.hosting-lifecycle__card:hover,
+.hosting-lifecycle__card:focus-within {
+  z-index: 2;
+  transform: translateY(-3px);
+  border-color: #615950;
+  background: linear-gradient(145deg, #fffefa 0%, #fcf7ef 64%, #f1e6d8 100%);
+  box-shadow: 4px 5px 0 -1px #e9e0d7, 8px 9px 0 -2px #dcd1c6, 0 13px 22px rgba(38, 30, 21, .12);
+}
+
+.hosting-lifecycle__icon {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  display: grid;
+  width: 62px;
+  height: 57px;
+  place-items: center;
+  clip-path: polygon(25% 2%, 75% 2%, 98% 50%, 75% 98%, 25% 98%, 2% 50%);
+  background: #d8c0a7;
+  opacity: .76;
+  transition: opacity .2s ease, background .2s ease;
+}
+
+.hosting-lifecycle__icon-inner {
+  display: grid;
+  width: calc(100% - 3px);
+  height: calc(100% - 3px);
+  place-items: center;
+  clip-path: inherit;
+  background: #fffdfa;
+  color: #8e6544;
+  transition: background .2s ease, color .2s ease;
+}
+
+.hosting-lifecycle__card.is-active .hosting-lifecycle__icon,
+.hosting-lifecycle__card:hover .hosting-lifecycle__icon,
+.hosting-lifecycle__card:focus-within .hosting-lifecycle__icon {
+  opacity: 1;
+  background: #ad815d;
+}
+
+.hosting-lifecycle__card.is-active .hosting-lifecycle__icon-inner,
+.hosting-lifecycle__card:hover .hosting-lifecycle__icon-inner,
+.hosting-lifecycle__card:focus-within .hosting-lifecycle__icon-inner {
+  background: #fff8f1;
+  color: #8e4b1f;
+}
+
+.hosting-lifecycle__copy {
+  min-width: 0;
+}
+
+.hosting-lifecycle__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 15px;
+}
+
+.hosting-lifecycle__phase {
+  color: #c85a12;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.hosting-lifecycle__count {
+  flex: 0 0 auto;
+  color: #8d8175;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.hosting-lifecycle__copy h3 {
+  margin: 0 0 7px;
+  color: #121110;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.hosting-lifecycle__copy > p {
+  max-width: 78ch;
+  margin: 0;
+  color: #625c55;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hosting-lifecycle__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hosting-lifecycle__tags li {
+  padding: 4px 8px;
+  border: 1px solid #e8ded3;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  color: #665b50;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 1100px) {
+  .hosting-lifecycle {
+    padding: 60px 0 72px;
+  }
+
+  .hosting-lifecycle__inner {
+    width: min(100% - 76px, 900px);
+  }
+
+  .hosting-lifecycle__intro {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 860px) {
+  .hosting-lifecycle {
+    padding: 42px 0 56px;
+  }
+
+  .hosting-lifecycle__inner {
+    width: min(100% - 44px, 675px);
+  }
+
+  .hosting-lifecycle__intro {
+    margin-bottom: 36px;
+  }
+
+  .hosting-lifecycle__intro h2 {
+    font-size: clamp(28px, 4vw, 34px);
+  }
+
+  .hosting-lifecycle__intro p {
+    font-size: 14px;
+  }
+
+  .hosting-lifecycle__list {
+    margin-left: 23px;
+  }
+
+  .hosting-lifecycle__list::before {
+    left: 29px;
+  }
+
+  .hosting-lifecycle__list-item {
+    margin-bottom: 12px;
+  }
+
+  .hosting-lifecycle__list-item:nth-child(even) {
+    width: calc(100% - 22px);
+    margin-left: 22px;
+  }
+
+  .hosting-lifecycle__card {
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 15px;
+    min-height: 132px;
+    padding: 15px 18px 15px 0;
+  }
+
+  .hosting-lifecycle__icon {
+    width: 60px;
+    height: 55px;
+  }
+
+  .hosting-lifecycle__meta {
+    margin-bottom: 12px;
+  }
+
+  .hosting-lifecycle__phase,
+  .hosting-lifecycle__count {
+    font-size: 9px;
+  }
+
+  .hosting-lifecycle__copy h3 {
+    font-size: 20px;
+  }
+
+  .hosting-lifecycle__copy > p {
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .hosting-lifecycle__tags {
+    gap: 6px;
+    margin-top: 9px;
+  }
+
+  .hosting-lifecycle__tags li {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hosting-lifecycle {
+    padding: 36px 0 48px;
+  }
+
+  .hosting-lifecycle__inner {
+    width: calc(100% - 34px);
+  }
+
+  .hosting-lifecycle__intro {
+    margin-bottom: 28px;
+  }
+
+  .hosting-lifecycle__intro h2 {
+    font-size: clamp(25px, 7vw, 30px);
+  }
+
+  .hosting-lifecycle__intro p {
+    font-size: 14px;
+    line-height: 1.58;
+  }
+
+  .hosting-lifecycle__list {
+    width: 100%;
+    margin: 0;
+  }
+
+  .hosting-lifecycle__list::before {
+    top: 30px;
+    bottom: 30px;
+    left: 21px;
+  }
+
+  .hosting-lifecycle__list-item,
+  .hosting-lifecycle__list-item:nth-child(even) {
+    width: 100%;
+    margin: 0 0 12px;
+  }
+
+  .hosting-lifecycle__card {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 11px;
+    min-height: 0;
+    padding: 15px 12px 15px 0;
+    border-radius: 15px;
+  }
+
+  .hosting-lifecycle__icon {
+    width: 40px;
+    height: 37px;
+  }
+
+  .hosting-lifecycle__icon-inner svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .hosting-lifecycle__meta {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .hosting-lifecycle__phase,
+  .hosting-lifecycle__count {
+    font-size: 8.5px;
+  }
+
+  .hosting-lifecycle__copy h3 {
+    margin-bottom: 6px;
+    font-size: 18px;
+  }
+
+  .hosting-lifecycle__copy > p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .hosting-lifecycle__tags {
+    gap: 6px;
+    margin-top: 9px;
+  }
+
+  .hosting-lifecycle__tags li {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hosting-lifecycle__card,
+  .hosting-lifecycle__icon,
+  .hosting-lifecycle__icon-inner {
+    transition: none !important;
+  }
+
+  .hosting-lifecycle__card.is-active,
+  .hosting-lifecycle__card:hover,
+  .hosting-lifecycle__card:focus-within {
+    transform: none !important;
+  }
+}
