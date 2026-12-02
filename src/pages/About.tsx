@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { SEO } from '../components/SEO';
+import { ProjectCTA } from '../components/ProjectCTA';
 
 // ─── Section A: About Hero ───────────────────────────────────────────────────
 
@@ -107,19 +108,19 @@ const OurStory = () => (
     </motion.div>
 
     <div className="pb-20 md:pb-28">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-16 items-start w-full">
-        <div className="md:col-span-4 flex flex-col md:pl-10">
-          <span className="text-[#ea7008] text-xs font-semibold uppercase tracking-widest mb-4 block">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 sm:gap-10 xl:gap-16 items-start w-full">
+        <div className="xl:col-span-4 flex flex-col xl:pl-10 xl:pr-4">
+          <span className="text-[#ea7008] text-sm md:text-base font-semibold uppercase tracking-[0.14em] mb-4 block">
             Our Genesis
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-display tracking-tight text-[#121110] leading-tight">
-            Our <br className="hidden md:block" />
+          <h2 className="text-4xl sm:text-5xl md:text-6xl xl:text-[clamp(5rem,8vw,7rem)] font-bold font-display tracking-[-0.065em] text-[#121110] leading-[0.98]">
+            Our <br className="hidden xl:block" />
             Story
           </h2>
         </div>
 
         <motion.div
-          className="md:col-span-8 flex flex-col gap-8 md:gap-10"
+          className="xl:col-span-8 flex flex-col gap-7 md:gap-8"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -155,8 +156,8 @@ const statsData = [
 
 const StatsGrid = () => (
   <section className="pb-16 sm:pb-24 md:pb-40">
-    <div className="flex items-center gap-4 sm:gap-6 mb-10 sm:mb-16 opacity-70 md:pl-10">
-      <span className="text-[#ea7008] text-xs font-semibold uppercase tracking-widest shrink-0">
+    <div className="flex items-center gap-4 sm:gap-6 mb-10 sm:mb-16 md:pl-10">
+      <span className="text-[#ea7008] text-sm sm:text-base font-semibold uppercase tracking-[0.14em] shrink-0">
         By The Numbers
       </span>
       <div className="flex-1 h-[1px] bg-[#e5e0da]" />
@@ -172,7 +173,7 @@ const StatsGrid = () => (
           transition={{ delay: i * 0.1 }}
           className="bg-[#faf8f5] border border-portfolio-gold/35 hover:border-portfolio-gold/65 rounded-2xl sm:rounded-3xl px-6 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12 flex flex-col shadow-[0_4px_25px_rgba(234,112,8,0.06)] hover:shadow-[0_8px_35px_rgba(234,112,8,0.15)] hover:-translate-y-1 transition-all duration-500 cursor-target relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#ea7008]/40 before:to-transparent before:z-10"
         >
-          <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#121110] mb-6 sm:mb-8">
+          <h3 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#121110] mb-6 sm:mb-8">
             {stat.value}
             <span className={stat.accentColor}>{stat.accent}</span>
           </h3>
@@ -197,6 +198,9 @@ const About = () => (
       <AboutHero />
       <OurStory />
       <StatsGrid />
+    </div>
+    <div className="project-cta-container">
+      <ProjectCTA />
     </div>
   </>
 );

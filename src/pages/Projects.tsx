@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
+import { ProjectCTA } from '../components/ProjectCTA';
 
 const projectsData = [
   {
@@ -272,6 +273,9 @@ const ProjectsPage = () => {
               </motion.div>
             ))}
           </div>
+        </div>
+        <div className="project-cta-container">
+          <ProjectCTA />
         </div>
       </div>
     </>
