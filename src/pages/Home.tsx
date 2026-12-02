@@ -1,6 +1,6 @@
 import { usePauseOffscreenAnimations } from '../hooks/usePauseOffscreenAnimations';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, BedDouble, Mail, MessageSquare, Receipt } from 'lucide-react';
+import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
 import { HeroAbstractLines } from '../components/HeroAbstractLines';
 import ServicesGrid from '../components/ServicesGrid';
 import { FAQSection } from '../components/FAQSection';
@@ -143,7 +143,7 @@ const homeProducts: {
   description: string;
   href: string;
   external?: boolean;
-  icon: typeof Receipt;
+  logoSrc: string;
 }[] = [
   {
     title: 'InvoiceHub',
@@ -152,7 +152,7 @@ const homeProducts: {
       'Multi-company GST invoicing portal with keyboard-fast billing, Salesman Mobile App order sync, van loading lists, and GSTR-1 / 3B exports.',
     href: 'https://invoicehub-website.vercel.app/',
     external: true,
-    icon: Receipt,
+    logoSrc: '/images/invoicehub-brand.svg',
   },
   {
     title: 'StayEase',
@@ -160,7 +160,7 @@ const homeProducts: {
     description:
       'Rooms, monthly rent, photo-based maintenance issues, and 5-document tenant KYC managed across an Owner Web Panel and Tenant Mobile App.',
     href: '/products/stayease',
-    icon: BedDouble,
+    logoSrc: '/images/stayease-brand.svg',
   },
   /* Temporarily hidden for initial deployment
   {
@@ -203,16 +203,17 @@ const ProductsSection = () => (
 
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {homeProducts.map((product, i) => {
-        const Icon = product.icon;
         const cardClass =
           'group h-full rounded-3xl bg-white border border-[#ebe5df] hover:border-portfolio-gold/55 p-7 sm:p-9 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_35px_rgba(234,112,8,0.1)] transition-all duration-300 flex flex-col justify-between cursor-target';
         const cardBody = (
           <>
             <div>
               <div className="flex items-center justify-between gap-4 mb-6">
-                <div className="w-11 h-11 rounded-xl bg-[#faf8f5] border border-[#ebe5df] flex items-center justify-center text-[#ea7008] group-hover:bg-[#ea7008] group-hover:text-white group-hover:border-[#ea7008] transition-all duration-300">
-                  <Icon size={19} />
-                </div>
+                <img
+                  src={product.logoSrc}
+                  alt={product.title}
+                  className="h-9 w-auto object-contain"
+                />
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#8a8077]">
                   {product.category}
                 </span>
