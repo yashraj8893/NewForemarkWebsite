@@ -1,4 +1,7 @@
+import './AssociateProgram.css';
 import { motion } from 'framer-motion';
+import { Building2, CircleCheckBig, Handshake, TrendingUp } from 'lucide-react';
+import { BuildCardGrid } from '../components/BuildCardGrid';
 import { SEO } from '../components/SEO';
 import { ProjectCTA } from '../components/ProjectCTA';
 
@@ -148,44 +151,21 @@ const OurStory = () => (
 // ─── Section C: Stats ────────────────────────────────────────────────────────
 
 const statsData = [
-  { value: '100', accent: '%', label: 'Client Retention', desc: 'We build long-term partnerships through consistent quality and technical excellence.', accentColor: 'text-portfolio-gold' },
-  { value: '50', accent: '+', label: 'Projects Delivered', desc: 'Successful delivery of web and mobile applications across various industries.', accentColor: 'text-[#121110]' },
-  { value: '3', accent: 'x', label: 'Avg. Client Growth', desc: 'Our systems are designed to scale and drive measurable business impact.', accentColor: 'text-[#121110]' },
-  { value: '12', accent: '+', label: 'Industries Served', desc: 'Expertise across different domains from startups to established businesses.', accentColor: 'text-[#121110]' },
+  { icon: Handshake, title: '100% Client Retention', desc: 'We build long-term partnerships through consistent quality and technical excellence.' },
+  { icon: CircleCheckBig, title: '50+ Projects Delivered', desc: 'Successful delivery of web and mobile applications across various industries.' },
+  { icon: TrendingUp, title: '3x Avg. Client Growth', desc: 'Our systems are designed to scale and drive measurable business impact.' },
+  { icon: Building2, title: '12+ Industries Served', desc: 'Expertise across different domains from startups to established businesses.' },
 ];
 
 const StatsGrid = () => (
-  <section className="pb-16 sm:pb-24 md:pb-40">
+  <section className="pb-16 sm:pb-24 md:pb-40" aria-labelledby="about-stats-heading">
     <div className="flex items-center gap-4 sm:gap-6 mb-10 sm:mb-16 md:pl-10">
-      <span className="text-[#ea7008] text-sm sm:text-base font-semibold uppercase tracking-[0.14em] shrink-0">
+      <span id="about-stats-heading" className="text-[#ea7008] text-sm sm:text-base font-semibold uppercase tracking-[0.14em] shrink-0">
         By The Numbers
       </span>
       <div className="flex-1 h-[1px] bg-[#e5e0da]" />
     </div>
-
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
-      {statsData.map((stat, i) => (
-        <motion.div
-          key={stat.label}
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.1 }}
-          className="bg-[#faf8f5] border border-portfolio-gold/35 hover:border-portfolio-gold/65 rounded-2xl sm:rounded-3xl px-6 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12 flex flex-col shadow-[0_4px_25px_rgba(234,112,8,0.06)] hover:shadow-[0_8px_35px_rgba(234,112,8,0.15)] hover:-translate-y-1 transition-all duration-500 cursor-target relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#ea7008]/40 before:to-transparent before:z-10"
-        >
-          <h3 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#121110] mb-6 sm:mb-8">
-            {stat.value}
-            <span className={stat.accentColor}>{stat.accent}</span>
-          </h3>
-          <p className="text-sm uppercase tracking-wide text-portfolio-gold font-semibold mb-3">
-            {stat.label}
-          </p>
-          <p className="text-[#5c544d] text-sm leading-[1.7] font-medium">
-            {stat.desc}
-          </p>
-        </motion.div>
-      ))}
-    </div>
+    <BuildCardGrid items={statsData} />
   </section>
 );
 

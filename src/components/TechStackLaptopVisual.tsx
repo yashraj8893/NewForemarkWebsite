@@ -93,16 +93,6 @@ const GraphQLIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
   </svg>
 );
 
-const GoIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
-  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-    <rect width="100" height="100" rx="20" fill="#181614" stroke="#ffffff" strokeWidth="2" />
-    <path d="M18 36H40M12 50H35M20 64H38" stroke="#ea7008" strokeWidth="4" strokeLinecap="round" />
-    <circle cx="58" cy="50" r="14" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
-    <path d="M58 50H72" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
-    <circle cx="82" cy="50" r="10" stroke="#ea7008" strokeWidth="4.5" />
-  </svg>
-);
-
 const PostgresIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
   <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     <path d="M50 16C36 16 28 26 28 38C28 46 32 54 36 60C38 64 36 76 34 82C40 80 46 74 48 70C58 74 72 70 72 50C72 32 64 16 50 16Z" fill="#181614" stroke="#ffffff" strokeWidth="3" />
@@ -162,7 +152,7 @@ const GitHubIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
   </svg>
 );
 
-// List of all 16 Technologies arranged in a panoramic floating cloud around the laptop
+// List of the technologies arranged in a panoramic floating cloud around the laptop
 const techItems: TechItem[] = [
   // ─── LEFT FLANK (Frontend Dominant) ───
   {
@@ -253,19 +243,9 @@ const techItems: TechItem[] = [
     category: 'backend',
     role: 'Federated APIs',
     floatClass: 'animate-tech-float-1',
-    posDesktop: { left: '60%', top: '3%' },
-    posMobile: { left: '66%', top: '6%' },
+    posDesktop: { right: '11%', top: '3%' },
+    posMobile: { right: '4%', top: '5%' },
     icon: GraphQLIcon,
-  },
-  {
-    id: 'go',
-    name: 'Go Engine',
-    category: 'backend',
-    role: 'Microservices',
-    floatClass: 'animate-tech-float-3',
-    posDesktop: { right: '21%', top: '9%' },
-    posMobile: { right: '18%', top: '14%' },
-    icon: GoIcon,
   },
 
   // ─── RIGHT FLANK (Databases & Cloud DevOps) ───
@@ -344,7 +324,7 @@ export const TechStackLaptopVisual = () => {
   const [activeCategory, setActiveCategory] = useState<'all' | 'frontend' | 'backend' | 'database' | 'devops'>('all');
 
   const categories = [
-    { id: 'all', label: 'All Stacks (16)' },
+    { id: 'all', label: `All Stacks (${techItems.length})` },
     { id: 'frontend', label: 'Frontend & UI' },
     { id: 'backend', label: 'Backend & APIs' },
     { id: 'database', label: 'Databases & Cache' },
@@ -399,7 +379,7 @@ export const TechStackLaptopVisual = () => {
                 </div>;
               })}
           </div>
-          {activeCategory === 'all' && <button type="button" onClick={() => setShowAllMobile(!showAllMobile)} aria-expanded={showAllMobile} className="mt-3 w-full rounded-xl border border-[#e8ddd2] py-3 text-sm font-semibold text-[#121110]">{showAllMobile ? 'Show fewer technologies' : 'Show all 16 technologies'}</button>}
+          {activeCategory === 'all' && <button type="button" onClick={() => setShowAllMobile(!showAllMobile)} aria-expanded={showAllMobile} className="mt-3 w-full rounded-xl border border-[#e8ddd2] py-3 text-sm font-semibold text-[#121110]">{showAllMobile ? 'Show fewer technologies' : `Show all ${techItems.length} technologies`}</button>}
         </div>
 
         {/* ─── VISUAL STAGE (Laptop + Moving Background + Floating Badges) ─── */}
@@ -495,7 +475,7 @@ export const TechStackLaptopVisual = () => {
                     <span className="text-portfolio-gold">3</span> frontend: [<span className="text-white">'Next.js 15'</span>, <span className="text-portfolio-gold">'React 19'</span>, <span className="text-white">'TypeScript'</span>],
                   </p>
                   <p className="pl-4 text-[#a89f91]">
-                    <span className="text-portfolio-gold">4</span> backend:  [<span className="text-portfolio-gold">'Node.js'</span>, <span className="text-white">'Go Microservices'</span>, <span className="text-portfolio-gold">'GraphQL'</span>],
+                    <span className="text-portfolio-gold">4</span> backend:  [<span className="text-portfolio-gold">'Node.js'</span>, <span className="text-white">'Python'</span>, <span className="text-portfolio-gold">'GraphQL'</span>],
                   </p>
                   <p className="pl-4 text-[#a89f91]">
                     <span className="text-portfolio-gold">5</span> database: [<span className="text-white">'PostgreSQL'</span>, <span className="text-portfolio-gold">'Redis Cache'</span>, <span className="text-white">'Supabase'</span>],

@@ -17,6 +17,7 @@ export const BlogReader: React.FC<BlogReaderProps> = ({ post, isOpen, onClose })
   const { lenis } = useLenis();
   const contentRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const [shareUrl, setShareUrl] = useState('');
   const [copied, setCopied] = useState(false);
 
   // Lock body scroll, pause Lenis smooth scroll, and add Escape key listener
@@ -38,6 +39,7 @@ export const BlogReader: React.FC<BlogReaderProps> = ({ post, isOpen, onClose })
       document.body.style.overflow = '';
       if (progressRef.current) progressRef.current.style.transform = 'scaleX(0)';
       setCopied(false);
+      setShareUrl('');
     }
   }, [isOpen, onClose, lenis]);
 
@@ -52,10 +54,13 @@ export const BlogReader: React.FC<BlogReaderProps> = ({ post, isOpen, onClose })
   };
 
   const handleShare = async () => {
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(window.location.href);
+    const url = window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setShareUrl(url);
     }
   };
 
@@ -101,55 +106,62 @@ export const BlogReader: React.FC<BlogReaderProps> = ({ post, isOpen, onClose })
             </div>
 
             {/* Frosted Glass Sticky HUD Controls */}
-            <div className="sticky top-0 left-0 right-0 z-20 flex items-center justify-between px-4 sm:px-6 py-3.5 bg-white/95 backdrop-blur-md border-b border-[#e5e0da]">
-              {/* Left: Back Button */}
-              <button
-                onClick={onClose}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#faf8f5] border border-[#e5e0da] text-[#121110] text-[11px] font-bold uppercase tracking-wider hover:bg-portfolio-gold hover:text-white transition-all shadow-xs group cursor-pointer"
-              >
-                <ArrowLeft size={13} className="transition-transform group-hover:-translate-x-0.5" />
-                <span>Back</span>
-              </button>
-
-              {/* Center: Live Post Breadcrumb / Category */}
-              <div className="hidden sm:flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#5c544d]">
-                <span className="w-1.5 h-1.5 rounded-full bg-portfolio-gold" />
-                <span className="text-[#121110]">{post.category}</span>
-                <span className="text-[#6b635b]/30">•</span>
-                <span>{post.readTime}</span>
-              </div>
-
-              {/* Right: Actions (Share + Close + ESC badge) */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={handleShare}
-                  title="Copy link"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#faf8f5] border border-[#e5e0da] text-[#5c544d] hover:text-[#121110] text-[11px] font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check size={13} className="text-emerald-500" />
-                      <span className="text-emerald-600">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Share2 size={13} />
-                      <span>Share</span>
-                    </>
-                  )}
-                </button>
-
-                <span className="hidden md:inline-block text-[10px] uppercase tracking-widest text-[#5c544d] bg-[#faf8f5] px-2 py-1 rounded border border-[#e5e0da]">
-                  ESC
-                </span>
-
+            <div className="sticky top-0 left-0 right-0 z-20 py-3.5 bg-white/95 backdrop-blur-md border-b border-[#e5e0da]">
+              <div className="blog-content-shell mx-auto w-full max-w-[1320px] flex items-center justify-between">
+                {/* Left: Back Button */}
                 <button
                   onClick={onClose}
-                  aria-label="Close reader"
-                  className="w-8 h-8 rounded-full bg-[#faf8f5] border border-[#e5e0da] flex items-center justify-center text-[#121110] hover:bg-portfolio-gold hover:text-white transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#faf8f5] border border-[#e5e0da] text-[#121110] text-[11px] font-bold uppercase tracking-wider hover:bg-portfolio-gold hover:text-white transition-all shadow-xs group cursor-pointer"
                 >
-                  <X size={15} />
+                  <ArrowLeft size={13} className="transition-transform group-hover:-translate-x-0.5" />
+                  <span>Back</span>
                 </button>
+
+                {/* Center: Live Post Breadcrumb / Category */}
+                <div className="hidden sm:flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#5c544d]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-portfolio-gold" />
+                  <span className="text-[#121110]">{post.category}</span>
+                  <span className="text-[#6b635b]/30">•</span>
+                  <span>{post.readTime}</span>
+                </div>
+
+                {/* Right: Actions (Share + Close + ESC badge) */}
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleShare}
+                    title="Copy link"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#faf8f5] border border-[#e5e0da] text-[#5c544d] hover:text-[#121110] text-[11px] font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={13} className="text-emerald-500" />
+                        <span className="text-emerald-600">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Share2 size={13} />
+                        <span>Share</span>
+                      </>
+                    )}
+                  </button>
+
+                  {shareUrl && (
+                    <input aria-label="Article link" readOnly value={shareUrl} autoFocus
+                      onFocus={event => event.currentTarget.select()}
+                      className="w-36 rounded border border-[#dfd6cc] px-2 py-1 text-xs" />
+                  )}
+                  <span className="hidden md:inline-block text-[10px] uppercase tracking-widest text-[#5c544d] bg-[#faf8f5] px-2 py-1 rounded border border-[#e5e0da]">
+                    ESC
+                  </span>
+
+                  <button
+                    onClick={onClose}
+                    aria-label="Close reader"
+                    className="w-8 h-8 rounded-full bg-[#faf8f5] border border-[#e5e0da] flex items-center justify-center text-[#121110] hover:bg-portfolio-gold hover:text-white transition-all shadow-xs cursor-pointer"
+                  >
+                    <X size={15} />
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -168,7 +180,7 @@ export const BlogReader: React.FC<BlogReaderProps> = ({ post, isOpen, onClose })
                 <div className="blog-reader-fade absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent pointer-events-none" />
 
                 {/* Floating category badge on banner */}
-                <div className="absolute bottom-4 left-6 sm:left-10 md:left-14 z-10">
+                <div className="absolute bottom-4 inset-x-0 z-10 blog-content-shell mx-auto w-full max-w-[1320px]">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-portfolio-gold bg-white/95 backdrop-blur-md border border-portfolio-gold/30 px-3.5 py-1 rounded-full shadow-md">
                     {post.category}
                   </span>
@@ -176,7 +188,7 @@ export const BlogReader: React.FC<BlogReaderProps> = ({ post, isOpen, onClose })
               </div>
 
               {/* Main Document Content */}
-              <article className="px-6 py-8 sm:px-10 sm:py-10 md:px-14 lg:px-16 flex flex-col">
+              <article className="blog-content-shell mx-auto w-full max-w-[1320px] py-8 sm:py-12 flex flex-col">
                 {/* Article Headline */}
                 <h1
                   id="modal-article-title"
@@ -218,7 +230,7 @@ export const BlogReader: React.FC<BlogReaderProps> = ({ post, isOpen, onClose })
                 </div>
 
                 {/* Formatted Article Body */}
-                <div className="space-y-6 text-[#4a423a] text-[15px] sm:text-[17px] leading-[1.85] font-normal text-justify sm:text-left">
+                <div className="max-w-[72ch] space-y-5 sm:space-y-6 text-[#4a423a] text-[15px] sm:text-[17px] leading-[1.85] font-normal text-left">
                   {post.content.map((paragraph, index) => (
                     <p key={index}>
                       {paragraph}

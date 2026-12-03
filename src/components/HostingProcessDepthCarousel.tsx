@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Activity, Database, GitBranch, Lock, Server } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import './HostingProcessDepthCarousel.css';
@@ -15,7 +16,7 @@ export interface HostingProcessStep {
 export const hostingProcessSteps: HostingProcessStep[] = [
   {
     step: '01',
-    phaseBadge: 'PHASE 01 · REVIEW',
+    phaseBadge: 'PHASE 01 REVIEW',
     title: 'Review your current setup',
     description: 'We look at how your systems are used, expected traffic, security needs, and budget before recommending a setup.',
     icon: Server,
@@ -23,7 +24,7 @@ export const hostingProcessSteps: HostingProcessStep[] = [
   },
   {
     step: '02',
-    phaseBadge: 'PHASE 02 · PLAN',
+    phaseBadge: 'PHASE 02 PLAN',
     title: 'Design a secure setup',
     description: 'We plan how servers and databases fit together, set access rules, and document the setup so it can be rebuilt consistently.',
     icon: Lock,
@@ -31,7 +32,7 @@ export const hostingProcessSteps: HostingProcessStep[] = [
   },
   {
     step: '03',
-    phaseBadge: 'PHASE 03 · TEST',
+    phaseBadge: 'PHASE 03 TEST',
     title: 'Test before launch',
     description: 'We prepare a separate test environment, check data and certificates, and rehearse recovery before anything changes for customers.',
     icon: Database,
@@ -39,7 +40,7 @@ export const hostingProcessSteps: HostingProcessStep[] = [
   },
   {
     step: '04',
-    phaseBadge: 'PHASE 04 · LAUNCH',
+    phaseBadge: 'PHASE 04 LAUNCH',
     title: 'Launch the new setup safely',
     description: 'We shift traffic in stages and check the new setup as it goes live, with a quick way to switch back if something goes wrong.',
     icon: GitBranch,
@@ -47,7 +48,7 @@ export const hostingProcessSteps: HostingProcessStep[] = [
   },
   {
     step: '05',
-    phaseBadge: 'PHASE 05 · MAINTAIN',
+    phaseBadge: 'PHASE 05 MAINTAIN',
     title: 'Keep it secure and running',
     description: 'We monitor performance, apply security updates, and check backups to keep your systems healthy.',
     icon: Activity,
@@ -55,47 +56,53 @@ export const hostingProcessSteps: HostingProcessStep[] = [
   }
 ];
 
-export const HostingProcessDepthCarousel = () => {
-  const [activeStep, setActiveStep] = useState(0);
+const HostingPhase = ({ item, last }: { item: HostingProcessStep; last: boolean }) => {
+  const row = useRef<HTMLLIElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: row, offset: ['start 55%', 'end 55%'] });
+  const markerOpacity = useTransform(scrollYProgress, [0, 0.2], [0, 1]);
+  const Icon = item.icon;
 
+  return (
+    <li ref={row} className="hosting-phase">
+      {!last && (
+        <span className="hosting-phase__rail" aria-hidden="true">
+          {!reduceMotion && <motion.span style={{ scaleY: scrollYProgress }} />}
+        </span>
+      )}
+      <span className="hosting-phase__marker" aria-hidden="true">
+        <motion.span className="hosting-phase__ink" style={{ opacity: reduceMotion ? 0 : markerOpacity }} />
+        <Icon size={22} strokeWidth={1.65} />
+      </span>
+      <div className="hosting-phase__body">
+        <div className="hosting-phase__meta">
+          <span>{item.phaseBadge}</span>
+          <span className="hosting-phase__count">{item.step} / {String(hostingProcessSteps.length).padStart(2, '0')}</span>
+        </div>
+        <h3 className="font-display text-lg sm:text-xl tracking-tight mb-2">{item.title}</h3>
+        <p className="text-sm sm:text-base text-portfolio-muted leading-relaxed">{item.description}</p>
+        <ul className="hosting-phase__tags" aria-label={`${item.title} key areas`}>
+          {item.pills.map((pill) => <li key={pill}>{pill}</li>)}
+        </ul>
+      </div>
+    </li>
+  );
+};
+
+export const HostingProcessDepthCarousel = () => {
   return (
     <section className="hosting-lifecycle" aria-labelledby="hosting-lifecycle-title">
       <div className="hosting-lifecycle__inner">
         <header className="hosting-lifecycle__intro">
-          <span className="hosting-lifecycle__eyebrow">Process &amp; Lifecycle</span>
-          <h2 id="hosting-lifecycle-title">How We Deliver: Cloud &amp; Server Engineering</h2>
-          <p>A straightforward process to plan, test, launch, and look after your cloud and servers.</p>
+          <span className="section-label">Process &amp; Lifecycle</span>
+          <h2 id="hosting-lifecycle-title" className="font-display text-2xl sm:text-3xl md:text-4xl tracking-tight leading-tight mb-4">How We Deliver: Cloud &amp; Server Engineering</h2>
+          <p className="text-portfolio-muted text-base leading-relaxed">A straightforward process to plan, test, launch, and look after your cloud and servers.</p>
         </header>
 
         <ol className="hosting-lifecycle__list">
-          {hostingProcessSteps.map((item, index) => {
-            const Icon = item.icon;
-            const isActive = activeStep === index;
-
-            return (
-              <li key={item.step} className="hosting-lifecycle__list-item">
-                <article
-                  className={`hosting-lifecycle__card ${isActive ? 'is-active' : ''}`}
-                  onPointerEnter={() => setActiveStep(index)}
-                >
-                  <span className="hosting-lifecycle__icon" aria-hidden="true">
-                    <span className="hosting-lifecycle__icon-inner"><Icon size={22} strokeWidth={1.7} /></span>
-                  </span>
-                  <div className="hosting-lifecycle__copy">
-                    <div className="hosting-lifecycle__meta">
-                      <span className="hosting-lifecycle__phase">{item.phaseBadge}</span>
-                      <span className="hosting-lifecycle__count">{item.step} / 05</span>
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                    <ul className="hosting-lifecycle__tags" aria-label={`${item.title} key areas`}>
-                      {item.pills.map((pill) => <li key={pill}>{pill}</li>)}
-                    </ul>
-                  </div>
-                </article>
-              </li>
-            );
-          })}
+          {hostingProcessSteps.map((item, index) => (
+            <HostingPhase key={item.step} item={item} last={index === hostingProcessSteps.length - 1} />
+          ))}
         </ol>
       </div>
     </section>

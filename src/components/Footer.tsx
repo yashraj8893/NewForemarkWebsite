@@ -24,7 +24,7 @@ const Logo = () => <Link className="fc-logo" to="/" aria-label="Foremark home"><
 const Certificate = () => <a className="fc-certificate" href="https://drive.google.com/file/d/1RkLsj7sFtWRxXtNRxXX5Qi1SrqmtaTJH/view" target="_blank" rel="noopener noreferrer" aria-label="View Foremark's Startup India certificate"><img src="/startup-india-badge.webp" alt="" loading="lazy" /><span><b>Startup India</b><small>Recognised startup</small></span></a>;
 const SocialIconLinks = () => <div className="fc-icon-social" aria-label="Social links">{social.map(item => <a key={item.label} href={item.href} aria-label={item.label} target="_blank" rel="noopener noreferrer"><span>{item.label}</span><ArrowUpRight size={12} aria-hidden="true" /></a>)}</div>;
 const CompanyLinks = () => <div className="fc-link-list">{company.map(item => <Link to={item.href} key={item.href}>{item.label}</Link>)}</div>;
-const Address = () => <address>Innov8 Times Square, Unit No. 2, 4th Floor, A-Wing, Marol, Andheri East, Mumbai – 400059<br /><a className="fc-map" href="https://maps.app.goo.gl/KruJhjPSm2YM46zp8" target="_blank" rel="noopener noreferrer">View on Google Maps <ArrowUpRight size={13} aria-hidden="true" /></a></address>;
+const Address = () => <address>Unit No. 2, 4th Floor, A Wing, Times Square Building, Andheri - Kurla Rd, Gamdevi, Marol, Andheri East, Mumbai, Maharashtra 400059<br /><a className="fc-map" href="https://maps.app.goo.gl/SthKjpqWzcERwLsE9" target="_blank" rel="noopener noreferrer">View on Google Maps <ArrowUpRight size={13} aria-hidden="true" /></a></address>;
 const Legal = () => <div className="fc-legal"><span>© {new Date().getFullYear()} Foremark Technologies LLP. All rights reserved.</span></div>;
 
 const BandsFooter = () => <footer className="fc fc-bands">

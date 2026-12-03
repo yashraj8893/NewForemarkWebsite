@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Mail, Search, X } from 'lucide-react';
 import { SEO } from '../components/SEO';
@@ -12,8 +13,8 @@ import { ProjectCTA } from '../components/ProjectCTA';
 const BlogPage = () => {
     const [activeCategory, setActiveCategory] = useState('View all');
     const [searchQuery, setSearchQuery] = useState('');
-    const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
-    const [isReaderOpen, setIsReaderOpen] = useState(false);
+    const [params, setParams] = useSearchParams();
+    const selectedPost = blogPosts.find(post => post.slug === params.get('article')) ?? null;
 
     const leadPost = useMemo(
         () => blogPosts.find((post) => post.featured) ?? blogPosts[0],
@@ -36,8 +37,9 @@ const BlogPage = () => {
     const archivePosts = filteredPosts.filter((post) => !showLeadPost || post.id !== leadPost.id);
 
     const openPost = (post: BlogPost) => {
-        setSelectedPost(post);
-        setIsReaderOpen(true);
+        const next = new URLSearchParams(params);
+        next.set('article', post.slug);
+        setParams(next, { replace: true, preventScrollReset: true });
     };
 
     const resetFilters = () => {
@@ -210,12 +212,14 @@ const BlogPage = () => {
                                 </p>
                                 <form
                                     className="mt-6 flex w-full max-w-md flex-col gap-3 sm:flex-row"
-                                    onSubmit={(event) => {
-                                        event.preventDefault();
-                                        alert('Thank you for subscribing to The Foremark Dispatch.');
-                                    }}
+                                    action="mailto:hr@foremark.in"
+                                    method="get"
+                                    aria-describedby="dispatch-email-note"
                                 >
+                                    <input type="hidden" name="subject" value="Subscription request for The Foremark Dispatch" />
                                     <input
+                                        name="body"
+                                        autoComplete="email"
                                         type="email"
                                         required
                                         aria-label="Email address"
@@ -226,6 +230,9 @@ const BlogPage = () => {
                                         Subscribe <ArrowRight size={14} />
                                     </button>
                                 </form>
+                                <p id="dispatch-email-note" className="mt-3 text-xs text-portfolio-muted">
+                                    Opens an email draft to hr@foremark.in with your subscription request.
+                                </p>
                             </div>
                         </div>
                     </section>
@@ -236,8 +243,12 @@ const BlogPage = () => {
 
             <BlogReader
                 post={selectedPost}
-                isOpen={isReaderOpen}
-                onClose={() => setIsReaderOpen(false)}
+                isOpen={Boolean(selectedPost)}
+                onClose={() => {
+                    const next = new URLSearchParams(params);
+                    next.delete('article');
+                    setParams(next, { replace: true, preventScrollReset: true });
+                }}
             />
         </>
     );

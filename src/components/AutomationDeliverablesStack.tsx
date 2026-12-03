@@ -7,8 +7,6 @@ import {
   DollarSign,
   Database,
   CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
 } from 'lucide-react';
 
 interface ArchitectureTier {
@@ -642,28 +640,6 @@ export const AutomationDeliverablesStack: React.FC = () => {
             );
           })}
 
-        </div>
-
-        {/* ─── BOTTOM ENTERPRISE GUARANTEE & ARCHITECTURE PIPELINE STRIP ─── */}
-        <div className="mt-12 sm:mt-16 p-5 sm:p-6 rounded-2xl bg-white border border-[#ebe5df] shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-portfolio-gold/10 border border-portfolio-gold/20 flex items-center justify-center shrink-0">
-              <ShieldCheck className="text-portfolio-gold" size={20} />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold font-display text-[#121110]">
-                Enterprise-Grade Fail-Safe Architecture
-              </h4>
-              <p className="text-xs text-[#5c544d] mt-0.5">
-                Every tier runs with automated retry queues, rate-limit governance, and encrypted payload storage.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 self-end md:self-auto text-[11px] font-bold text-portfolio-gold uppercase">
-            <span>EXPLORE INTEGRATION SPECS</span>
-            <ArrowRight size={14} />
-          </div>
         </div>
 
       </div>

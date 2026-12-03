@@ -10,7 +10,6 @@ import {
 import { servicesData } from '../data/servicesData';
 import { SEO } from '../components/SEO';
 import { FAQSection } from '../components/FAQSection';
-import { AutomationAnimation } from '../components/ServicesGrid';
 import { TechStackLaptopVisual } from '../components/TechStackLaptopVisual';
 import { TechStackServerRackVisual } from '../components/TechStackServerRackVisual';
 import { TechStackGlobeServerVisual } from '../components/TechStackGlobeServerVisual';
@@ -157,7 +156,7 @@ const ServiceDetail = ({ slug: propSlug }: ServiceDetailProps) => {
                         >
                             <div className="w-full aspect-[4/3] rounded-2xl bg-[#faf8f5] border border-[#ebe5df] overflow-hidden flex items-center justify-center">
                                 <div className="w-full h-full flex items-center justify-center scale-95 sm:scale-100 p-4">
-                                    {activeSlug === 'business-automation' ? <AutomationAnimation isHero /> : <Visual />}
+                                    <Visual isHero />
                                 </div>
                             </div>
                         </motion.div>

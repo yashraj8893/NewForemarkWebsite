@@ -118,7 +118,7 @@ const CareersPage = () => {
                       {job.shortDesc}
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      <div className="flex items-center gap-1.5 text-portfolio-gold font-semibold text-xs tracking-wide border border-amber-500/20 px-2.5 py-1 rounded-full bg-amber-500/5">
+                      <div className="flex items-center gap-1.5 text-[#5c544d] font-semibold text-xs tracking-wide border border-[#e5e0da] px-2.5 py-1 rounded-full bg-[#faf8f5]">
                         <MapPin size={12} /> {job.location}
                       </div>
                       <div className="flex items-center gap-1.5 text-[#5c544d] font-semibold text-xs tracking-wide border border-[#e5e0da] px-2.5 py-1 rounded-full bg-[#faf8f5]">
@@ -161,12 +161,11 @@ const CareersPage = () => {
             <p className="text-[#5c544d] text-lg max-w-2xl mb-8">
               Drop your resume and portfolio if you think you can join our team. We're always on the lookout for talented individuals.
             </p>
-            <Link
-              to="/contact"
+            <a href="mailto:hr@foremark.in?subject=Resume%20submission"
               className="btn-primary inline-flex items-center gap-2 text-sm uppercase tracking-widest px-8 py-4 rounded-full cursor-target"
             >
               Submit Resume <ArrowUpRight size={16} />
-            </Link>
+            </a>
           </div>
         </div>
 

@@ -1,3 +1,4 @@
+import { submitEnquiry } from '../../lib/submitEnquiry';
 import { useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -61,26 +62,16 @@ const StayEaseContact = () => {
 
     setStatus('sending');
     try {
-      const res = await fetch('https://formsubmit.co/ajax/hello@foremark.in', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: `StayEase Demo Request from ${pgName} (${fullName})`,
-          product: 'StayEase PG & Co-Living SaaS',
-          fullName,
-          pgName,
-          phone,
-          email,
-          bedCount,
-          message: message || 'Requested a 1-on-1 StayEase live demo.',
-          _honey: '',
-          _captcha: 'false',
-        }),
+      await submitEnquiry({
+        _subject: `StayEase Demo Request from ${pgName} (${fullName})`,
+        product: 'StayEase PG & Co-Living SaaS',
+        fullName,
+        pgName,
+        phone,
+        email,
+        bedCount,
+        message: message || 'Requested a 1-on-1 StayEase live demo.',
       });
-      if (!res.ok) throw new Error(`Submission failed: ${res.status}`);
       setStatus('sent');
     } catch {
       const subject = encodeURIComponent(`StayEase Demo Request from ${pgName} (${fullName})`);

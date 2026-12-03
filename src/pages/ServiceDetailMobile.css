@@ -12,3 +12,22 @@
   .detail-mobile-faq .faq-item > button > div:first-child { gap: 9px; }
   .detail-mobile-faq .faq-answer p { padding: 0; font-size: 13px; line-height: 1.55; }
 }
+
+/* Size the hosting illustration as a single drawing inside its hero frame. */
+.hosting-hero-visual {
+  container-type: size;
+}
+
+.hosting-hero-diagram {
+  font-size: min(3.5cqw, 4.25cqh);
+  width: 28em;
+  height: 22em;
+}
+
+.hosting-hero-diagram .hosting-clouds { gap: 4.8em; }
+.hosting-hero-diagram .hosting-clouds > div { width: 5.6em; height: 4.8em; }
+.hosting-hero-diagram .hosting-clouds svg { width: 2.4em; height: 2.4em; }
+.hosting-hero-diagram .hosting-rack { width: 22em; height: 6.4em; }
+.hosting-hero-diagram .hosting-storage { gap: 3.2em; }
+.hosting-hero-diagram .hosting-storage > div { width: 6.4em; height: 4.8em; }
+.hosting-hero-diagram :is(.hosting-rack, .hosting-storage) svg { width: 2em; height: 2em; }

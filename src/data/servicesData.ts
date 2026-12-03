@@ -68,7 +68,7 @@ export interface ServiceData {
     shortDesc: string;
     overview: string;
     icon: LucideIcon;
-    animation: React.ComponentType;
+    animation: React.ComponentType<{ isHero?: boolean }>;
     howWeDoItTitle: string;
     howWeDoItSubtitle: string;
     philosophy: PhilosophyItem[];

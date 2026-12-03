@@ -438,19 +438,19 @@ export const WebAppAnimation = () => {
   );
 };
 
-export const ServerAnimation = () => {
+export const ServerAnimation = ({ isHero = false }: { isHero?: boolean } = {}) => {
   const isMobile = useIsMobile();
   const d = isMobile ? 1.3 : 1;
   const scaleClasses = "scale-[0.7] min-[360px]:scale-[0.76] sm:scale-[0.82] md:scale-[0.78] lg:scale-[0.84] xl:scale-[0.92] 2xl:scale-100";
   return (
-    <div className="relative w-full h-full flex items-center justify-center p-3.5 sm:p-4 md:p-5 lg:p-4 xl:p-5 overflow-hidden">
+    <div className={cn("relative w-full h-full flex items-center justify-center overflow-hidden", isHero ? "hosting-hero-visual" : "p-3.5 sm:p-4 md:p-5 lg:p-4 xl:p-5")}>
        {/* Cloud Infrastructure Background */}
        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,#D1D5DB_1px,transparent_1px)] bg-[size:16px_16px] opacity-30" />
 
-       <div className={cn("w-full max-w-[280px] h-[220px] relative z-10 flex flex-col justify-between items-center origin-center transition-transform duration-300", scaleClasses)}>
+       <div className={cn("relative z-10 flex flex-col justify-between items-center origin-center transition-transform duration-300", isHero ? "hosting-hero-diagram" : cn("w-full max-w-[280px] h-[220px]", scaleClasses))}>
           
           {/* Edge / CDN Layer */}
-          <div className="w-full flex justify-center gap-12 z-20">
+          <div className="hosting-clouds w-full flex justify-center gap-12 z-20">
              <motion.div animate={{ y: [-2, 2, -2] }} transition={{ duration: 4 * d, repeat: Infinity, ease: "easeInOut" }} className="w-14 h-12 bg-white border border-[#E5E7EB] rounded-2xl shadow-sm flex items-center justify-center relative">
                <Cloud className="w-6 h-6 text-[#3A3A3A]" />
                <motion.div className="absolute -right-1 -top-1 w-2.5 h-2.5 bg-[#D1D5DB] rounded-full border-2 border-white" animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 2 * d, repeat: Infinity }} />
@@ -461,7 +461,7 @@ export const ServerAnimation = () => {
           </div>
 
           {/* Compute Core */}
-          <motion.div animate={{ scale: [1, 1.02, 1] }} transition={{ duration: 6 * d, repeat: Infinity, ease: "easeInOut" }} className="w-[220px] h-[64px] bg-[#1F1F1F] rounded-xl shadow-xl border border-[#3A3A3A] flex items-center justify-evenly p-2 z-20 relative overflow-hidden">
+          <motion.div animate={{ scale: [1, 1.02, 1] }} transition={{ duration: 6 * d, repeat: Infinity, ease: "easeInOut" }} className="hosting-rack w-[220px] h-[64px] bg-[#1F1F1F] rounded-xl shadow-xl border border-[#3A3A3A] flex items-center justify-evenly p-2 z-20 relative overflow-hidden">
              {/* Scanning light effect inside core */}
              {!isMobile && (
                <motion.div animate={{ x: ["-100%", "200%"] }} transition={{ duration: 3 * d, repeat: Infinity, ease: "linear" }} className="absolute top-0 bottom-0 w-8 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-[-20deg]" />
@@ -482,7 +482,7 @@ export const ServerAnimation = () => {
           </motion.div>
 
           {/* Data Storage Lake */}
-          <div className="w-full flex justify-center gap-8 z-20">
+          <div className="hosting-storage w-full flex justify-center gap-8 z-20">
              <div className="w-16 h-12 bg-white border border-[#D1D5DB] rounded-lg shadow-sm flex items-center justify-center">
                <HardDrive className="w-5 h-5 text-[#6B7280]" />
              </div>
@@ -492,7 +492,7 @@ export const ServerAnimation = () => {
           </div>
 
           {/* SVG Data sync lines */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">
+          <svg viewBox="0 0 280 220" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none z-10">
              <path d="M85,24 L140,80" className="stroke-[#E5E7EB] stroke-2 fill-none" />
              <path d="M195,24 L140,80" className="stroke-[#E5E7EB] stroke-2 fill-none" />
              <path d="M140,144 L110,186" className="stroke-[#E5E7EB] stroke-2 fill-none" />
@@ -576,17 +576,17 @@ export const AutomationAnimation = ({ isHero = false }: { isHero?: boolean } = {
   );
 };
 
-export const WebAndSoftwareAnimation = () => {
+export const WebAndSoftwareAnimation = ({ isHero = false }: { isHero?: boolean } = {}) => {
   const isMobile = useIsMobile();
   const d = isMobile ? 16 : 12;
-  const scaleClasses = "scale-[0.7] min-[360px]:scale-[0.76] sm:scale-[0.82] md:scale-[0.78] lg:scale-[0.84] xl:scale-[0.92] 2xl:scale-100";
+  const scaleClasses = isHero ? "max-w-full h-[90%] max-h-[360px]" : "max-w-[360px] h-[240px] scale-[0.7] min-[360px]:scale-[0.76] sm:scale-[0.82] md:scale-[0.78] lg:scale-[0.84] xl:scale-[0.92] 2xl:scale-100";
   return (
     <div className="relative w-full h-full flex items-center justify-center p-3.5 sm:p-4 md:p-5 lg:p-4 xl:p-5 overflow-hidden">
       {/* Premium minimal dot background */}
       <div className="absolute inset-0 bg-[radial-gradient(#E5E7EB_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)]" />
 
       {/* Main Container */}
-      <div className={cn("relative w-full max-w-[360px] h-[240px] bg-white border border-[#E5E7EB] rounded-xl shadow-[0_12px_24px_-8px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col z-10 origin-center transition-transform duration-300", scaleClasses)}>
+      <div className={cn("relative w-full bg-white border border-[#E5E7EB] rounded-xl shadow-[0_12px_24px_-8px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col z-10 origin-center transition-transform duration-300", scaleClasses)}>
         
         {/* Browser / App Top Bar */}
         <div className="h-8 border-b border-[#E5E7EB] bg-[#F9FAFB] flex items-center justify-between px-3 gap-2 shrink-0 relative z-20">

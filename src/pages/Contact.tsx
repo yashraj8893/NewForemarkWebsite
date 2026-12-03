@@ -1,7 +1,8 @@
+import { submitEnquiry } from '../lib/submitEnquiry';
 import { useState, useEffect, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, MessageSquare, Globe, ChevronDown, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
+import { Mail, Phone, MapPin, ChevronDown, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import './ContactPerf.css';
 
@@ -37,10 +38,11 @@ const serviceOptions = [
 ];
 
 const normalizeServiceParam = (param: string) => {
-  if (param === 'website-development' || param === 'software-development' || param === 'web-app-development') {
+  if (param === 'website-development' || param === 'software-development' || param === 'web-app-development' || param === 'web-software-development') {
     return 'website-software-development';
   }
-  return param;
+  if (param === 'web-servers-hosting') return 'cloud-hosting';
+  return serviceOptions.some(option => option.value === param) ? param : '';
 };
 
 const ContactPage = () => {
@@ -52,9 +54,7 @@ const ContactPage = () => {
   const [fallbackUrl, setFallbackUrl] = useState('');
 
   useEffect(() => {
-    if (serviceParam) {
-      setSelectedService(serviceParam);
-    }
+    setSelectedService(serviceParam);
   }, [serviceParam]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -70,23 +70,13 @@ const ContactPage = () => {
     setStatus('sending');
     try {
       // Static site: deliver submissions to hello@foremark.in via FormSubmit
-      const res = await fetch('https://formsubmit.co/ajax/hello@foremark.in', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: `New contact enquiry from ${data.get('name')} — foremark.in`,
-          name: data.get('name'),
-          email: data.get('email'),
-          service: serviceLabel,
-          message: data.get('message'),
-          _honey: '', // spam honeypot
-          _captcha: 'false',
-        }),
+      await submitEnquiry({
+        _subject: `New contact enquiry from ${data.get('name')} — foremark.in`,
+        name: data.get('name'),
+        email: data.get('email'),
+        service: serviceLabel,
+        message: data.get('message'),
       });
-      if (!res.ok) throw new Error(`Submission failed: ${res.status}`);
       setStatus('sent');
       form.reset();
       setSelectedService('');
@@ -105,151 +95,51 @@ const ContactPage = () => {
   return (
     <>
       <SEO title="Contact Us" description="Have a question or want to work together? Leave us a message and we'll get back to you as soon as possible." canonicalUrl="https://foremark.in/contact" />
-      <div className="relative max-w-[1280px] mx-auto px-4 sm:px-8 md:px-16 pt-8 pb-16 lg:pt-16 lg:pb-32 overflow-hidden">
-        
-        {/* Luminous Floating Ambient Orange Spots (Outer Background) */}
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.22, 0.38, 0.22],
-            x: [0, 30, 0],
-            y: [0, -25, 0]
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="contact-ambient-glow contact-ambient-glow--one absolute -top-16 left-12 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#ea7008]/30 via-[#ea7008]/15 to-transparent blur-[140px] pointer-events-none -z-10"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.25, 1],
-            opacity: [0.18, 0.32, 0.18],
-            x: [0, -35, 0],
-            y: [0, 35, 0]
-          }}
-          transition={{ duration: 13, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="contact-ambient-glow contact-ambient-glow--two absolute top-1/2 -right-32 w-[700px] h-[700px] rounded-full bg-gradient-to-bl from-[#ea7008]/30 via-[#ea7008]/12 to-transparent blur-[150px] pointer-events-none -z-10"
-        />
-        <div className="absolute -bottom-32 left-1/4 w-[600px] h-[500px] rounded-full bg-[#ea7008]/18 blur-[140px] pointer-events-none -z-10" />
+      <section className="contact-sheet mx-auto w-full max-w-[1280px] px-4 sm:px-8 md:px-16 pt-8 lg:pt-16 pb-16 lg:pb-32" aria-labelledby="contact-title">
+        <header className="contact-intro mb-8 lg:mb-16">
+          <span className="contact-kicker">Contact</span>
+          <h1 id="contact-title" className="font-display text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight mb-6">Let's talk about<br />your project</h1>
+          <p className="max-w-xl text-base leading-relaxed text-portfolio-muted">Have a question or want to work together? Leave us a message below and we'll get back to you as soon as possible.</p>
+        </header>
 
-        {/* Ambient Technical Amber Matrix Grid Pattern */}
-        <div className="absolute inset-0 bg-[radial-gradient(rgba(234,112,8,0.2)_1.3px,transparent_1.3px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none opacity-50 -z-10" />
-
-        <div className="flex flex-col mb-8 lg:mb-16 relative z-10">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-[#ea7008] text-xs font-semibold uppercase tracking-widest block mb-3"
-          >
-            CONTACT
-          </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight mb-6"
-          >
-            Let's talk about <br /> your project
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-base text-portfolio-muted max-w-xl leading-relaxed"
-          >
-            Have a question or want to work together? Leave us a message below and we'll get back to you as soon as possible.
-          </motion.p>
-        </div>
-
-        <div className="bg-[#131211] border border-portfolio-gold/35 hover:border-portfolio-gold/60 shadow-[0_20px_60px_rgba(0,0,0,0.5),0_0_50px_rgba(234,112,8,0.12)] rounded-[2rem] lg:rounded-[3rem] p-6 sm:p-8 md:p-16 lg:p-24 text-white relative overflow-hidden flex items-center transition-all duration-500 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#ea7008]/50 before:to-transparent">
-
-          {/* Subtle luminous accent glow behind form area */}
-          <div className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full bg-gradient-to-bl from-[#ea7008]/15 via-[#ea7008]/05 to-transparent blur-[120px] pointer-events-none" />
-
-          {/* Content */}
-          <div className="relative z-30 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-
-            {/* Left: Contact Info */}
-            <div className="lg:col-span-5 flex flex-col pt-0 lg:pt-8">
-              <div className="space-y-4 lg:space-y-10">
-                {[
-                  { icon: Mail, label: "MAIL US", value1: "hello@foremark.in", value2: "careers@foremark.in" },
-                  { icon: MessageSquare, label: "CALL US", value1: "+91 7666809812", value2: "" },
-                  {
-                    icon: Globe,
-                    label: "LOCATION",
-                    value1: "Innov8 Times Square, Andheri East",
-                    value2: "Unit No. 2, 4th Floor, A-Wing, Times Square Building, Marol, Andheri (E), Mumbai – 400059",
-                    link: "https://maps.app.goo.gl/KruJhjPSm2YM46zp8"
-                  }
-                ].map((item, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 + i * 0.1 }}
-                    className="flex gap-3 sm:gap-6 group items-start"
-                  >
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-portfolio-gold group-hover:bg-portfolio-gold group-hover:text-white group-hover:border-portfolio-gold transition-all duration-500 shrink-0 shadow-sm backdrop-blur-xs">
-                      <item.icon size={22} />
-                    </div>
-                    <div className="flex flex-col min-w-0 pt-1">
-                      <span className="text-sm uppercase tracking-wide text-portfolio-gold font-semibold mb-1">{item.label}</span>
-                      <p className="text-sm sm:text-base font-bold text-white group-hover:text-portfolio-gold transition-colors duration-300 break-all sm:break-normal">{item.value1}</p>
-                      {item.value2 && (
-                        <p className="text-sm font-normal text-[#a89f91] break-all sm:break-normal mt-1 leading-relaxed max-w-sm">{item.value2}</p>
-                      )}
-                      {item.link && (
-                        <>
-                          <a href={item.link} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-portfolio-gold hover:text-white transition-colors mt-2 inline-block">
-                            View on Google Maps →
-                          </a>
-                          <div className="flex items-center gap-3.5 sm:gap-4 mt-6 sm:mt-7">
-                            {[
-                              { icon: LinkedinIcon, href: "https://www.linkedin.com/company/foremark-technologies/", label: "LinkedIn" },
-                              { icon: InstagramIcon, href: "https://www.instagram.com/foremarktechnologies.official/", label: "Instagram" },
-                              { icon: WhatsappIcon, href: "https://wa.me/917666809812", label: "WhatsApp" },
-                            ].map((social, idx) => (
-                              <motion.a
-                                key={idx}
-                                href={social.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={social.label}
-                                whileHover={{ y: -4 }}
-                                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-[#a89f91] hover:text-portfolio-gold hover:border-portfolio-gold hover:bg-white/10 transition-all duration-300 cursor-target shadow-xs"
-                              >
-                                <social.icon size={17} />
-                              </motion.a>
-                            ))}
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
+        <div className="contact-board">
+          <aside className="contact-directory" aria-label="Contact details">
+            <div className="contact-entry">
+              <Mail aria-hidden="true" />
+              <div><h2>Mail us</h2>
+                <a className="contact-value" href="mailto:hello@foremark.in">hello@foremark.in</a>
+                <a className="contact-secondary" href="mailto:careers@foremark.in">careers@foremark.in</a>
               </div>
             </div>
+            <div className="contact-entry">
+              <Phone aria-hidden="true" />
+              <div><h2>Call us</h2><a className="contact-value" href="tel:+917666809812">+91 7666809812</a></div>
+            </div>
+            <div className="contact-entry">
+              <MapPin aria-hidden="true" />
+              <div><h2>Location</h2>
+                <strong className="contact-value">Innov8 Times Square, Andheri East</strong>
+                <address className="contact-secondary">Unit No. 2, 4th Floor, A Wing, Times Square Building, Andheri - Kurla Rd, Gamdevi, Marol, Andheri East, Mumbai, Maharashtra 400059</address>
+                <a className="contact-map" href="https://maps.app.goo.gl/SthKjpqWzcERwLsE9" target="_blank" rel="noreferrer">View on Google Maps →</a>
+              </div>
+            </div>
+            <nav className="contact-social" aria-label="Social links">
+              <a href="https://www.linkedin.com/company/foremark-technologies/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinIcon size={14} /></a>
+              <a href="https://www.instagram.com/foremarktechnologies.official/" target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon size={14} /></a>
+              <a href="https://wa.me/917666809812" target="_blank" rel="noreferrer" aria-label="WhatsApp"><WhatsappIcon size={14} /></a>
+            </nav>
+          </aside>
 
-            {/* Right: Contact Form */}
-            <div className="lg:col-span-7 mt-2 lg:mt-0 relative">
-              <div className="absolute -inset-3 bg-gradient-to-r from-[#ea7008]/25 via-[#ea7008]/10 to-[#ea7008]/20 blur-2xl rounded-[3rem] -z-10 opacity-70 pointer-events-none" />
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="relative bg-[#181512] border border-portfolio-gold/35 hover:border-portfolio-gold/60 shadow-[0_0_40px_rgba(234,112,8,0.12)] p-5 sm:p-8 md:p-12 rounded-[1.25rem] sm:rounded-[2.5rem] transition-all duration-500 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#ea7008]/40 before:to-transparent"
-              >
-                <div className="flex items-center justify-between mb-6 lg:mb-8">
-                  <div>
-                    <span className="text-[#ea7008] text-xs font-semibold uppercase tracking-widest block mb-2">
-                      Direct Line
-                    </span>
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold font-display tracking-tight text-white">Contact form</h3>
-                  </div>
-                </div>
-
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6" noValidate={false}>
+          <div className="contact-paper">
+            <span className="contact-kicker">Direct line</span>
+            <h2 className="font-display text-xl sm:text-2xl md:text-3xl tracking-tight font-bold">Contact form</h2>
+            <form onSubmit={handleSubmit} onChange={() => {
+                if (status === 'error' || status === 'sent') setStatus('idle');
+              }} className="space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
                     <label htmlFor="contact-name" className="text-sm uppercase tracking-wide font-semibold text-portfolio-gold block ml-0.5">NAME *</label>
                     <input
+                      disabled={status === 'sending'}
                       id="contact-name"
                       name="name"
                       type="text"
@@ -264,6 +154,7 @@ const ContactPage = () => {
                   <div className="space-y-1.5 sm:space-y-2">
                     <label htmlFor="contact-email" className="text-sm uppercase tracking-wide font-semibold text-portfolio-gold block ml-0.5">EMAIL *</label>
                     <input
+                      disabled={status === 'sending'}
                       id="contact-email"
                       name="email"
                       type="email"
@@ -276,11 +167,12 @@ const ContactPage = () => {
                     <label htmlFor="contact-service" className="text-sm uppercase tracking-wide font-semibold text-portfolio-gold block ml-0.5">SERVICE OF INTEREST</label>
                     <div className="relative">
                       <select
+                      disabled={status === 'sending'}
                         id="contact-service"
                         name="service"
                         value={selectedService}
                         onChange={(e) => setSelectedService(e.target.value)}
-                        style={{ colorScheme: 'dark' }}
+                        style={{ colorScheme: 'light' }}
                         className="w-full appearance-none bg-[#201d19] border border-white/10 focus:border-portfolio-gold rounded-xl sm:rounded-2xl pl-4 pr-12 sm:pl-6 sm:pr-14 py-3 sm:py-4 text-white text-base focus:outline-none focus:ring-1 focus:ring-portfolio-gold/50 transition-all cursor-pointer [&>option]:bg-[#181512] [&>option]:text-white"
                       >
                         <option value="">Select a service (Optional)</option>
@@ -298,6 +190,7 @@ const ContactPage = () => {
                   <div className="space-y-1.5 sm:space-y-2">
                     <label htmlFor="contact-message" className="text-sm uppercase tracking-wide font-semibold text-portfolio-gold block ml-0.5">MESSAGE *</label>
                     <textarea
+                      disabled={status === 'sending'}
                       id="contact-message"
                       name="message"
                       required
@@ -361,14 +254,12 @@ const ContactPage = () => {
                     {status === 'sending' ? 'SENDING…' : status === 'sent' ? 'MESSAGE SENT ✓' : 'SEND MESSAGE'}
                   </motion.button>
                 </form>
-              </motion.div>
-            </div>
-
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };
 
 export default ContactPage;
+

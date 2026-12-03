@@ -103,7 +103,14 @@ const Navbar = () => {
 
   // Lock body scroll and pause Lenis when mobile menu is open
   useEffect(() => {
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+        document.querySelector<HTMLButtonElement>('button[aria-controls="mobile-navigation"]')?.focus();
+      }
+    };
     if (isMobileMenuOpen) {
+      window.addEventListener('keydown', dismiss);
       lenis?.stop();
       document.body.style.overflow = 'hidden';
     } else {
@@ -111,6 +118,7 @@ const Navbar = () => {
       document.body.style.overflow = '';
     }
     return () => {
+      window.removeEventListener('keydown', dismiss);
       lenis?.start();
       document.body.style.overflow = '';
     };
@@ -118,7 +126,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="relative z-50 flex items-center justify-between px-6 py-5 sm:py-6 pointer-events-auto max-w-7xl mx-auto w-full">
+      <nav className={`relative ${isMobileMenuOpen ? "z-[70]" : "z-50"} flex items-center justify-between px-6 py-5 sm:py-6 pointer-events-auto max-w-7xl mx-auto w-full`}>
         <Link to="/" className="flex flex-col cursor-pointer cursor-target z-50 shrink-0">
           <img loading="lazy" decoding="async" src="/Foremark_Logo_-removebg-preview.png" alt="Foremark" className="h-10 md:h-11 w-auto object-contain" />
         </Link>
@@ -192,6 +200,10 @@ const Navbar = () => {
 
           {/* Mobile Menu Toggle */}
           <button
+            type="button"
+            aria-label={isMobileMenuOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls={isMobileMenuOpen ? 'mobile-navigation' : undefined}
             className="md:hidden p-2 text-[#121110] cursor-target"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -208,6 +220,7 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
+            id="mobile-navigation"
             className="fixed inset-0 z-[60] bg-white/98 backdrop-blur-2xl flex flex-col items-center justify-start overflow-y-auto pt-20 pb-12 px-8 text-[#121110]"
           >
             <div className="flex flex-col items-center gap-6 text-lg sm:text-xl font-bold tracking-tight text-center">

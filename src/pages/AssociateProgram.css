@@ -269,19 +269,16 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 19px;
+  margin: 0 0 22px;
   color: #9a6740;
-  font-size: 10px;
+  font-size: 14px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   letter-spacing: .13em;
 }
 
-.associate-partner-card__index::after {
-  width: 26px;
-  height: 1px;
-  background: #d9b899;
-  content: '';
-}
+
 
 .associate-partner-card__main h3 {
   max-width: 34ch;
@@ -327,7 +324,7 @@
     padding: 21px;
   }
 
-  .associate-partner-card__index { margin-bottom: 17px; }
+  .associate-partner-card__index { margin-bottom: 20px; }
   .associate-partner-card__main p { font-size: 13.5px; }
 }
 
@@ -345,7 +342,7 @@
     border-radius: 16px;
   }
 
-  .associate-partner-card__index { margin-bottom: 13px; }
+  .associate-partner-card__index { margin-bottom: 16px; }
   .associate-partner-card__main h3 { margin-bottom: 7px; font-size: 19px; }
   .associate-partner-card__main p { font-size: 14px; line-height: 1.55; }
   .associate-partner-card__note { margin-top: 15px; padding-top: 9px; }
@@ -354,4 +351,46 @@
 @media (prefers-reduced-motion: reduce) {
   .associate-partner-card { transition: none !important; }
   .associate-partner-card:hover { transform: none; }
+}
+
+.associate-earnings {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas: "intro examples" "rates examples";
+  gap: 24px clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.associate-earnings__intro { grid-area: intro; max-width: 30rem; }
+.associate-earnings__rates {
+  grid-area: rates;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 22px 0;
+  margin: 0;
+  border-block: 1px solid #dfd6cc;
+  font-variant-numeric: tabular-nums;
+}
+.associate-earnings__rates > div + div { border-left: 1px solid #dfd6cc; padding-left: clamp(14px, 2vw, 30px); }
+.associate-earnings__rates dt { font-size: .8125rem; font-weight: 600; color: var(--color-portfolio-muted); }
+.associate-earnings__rates dd { margin: 8px 0 0; font: 800 clamp(38px, 4vw, 56px)/1 var(--font-display); letter-spacing: -.05em; }
+.associate-earnings__rates dd span { font-size: .56em; color: #b95608; margin-left: 2px; }
+
+.associate-earnings__examples {
+  grid-area: examples;
+  align-self: stretch;
+  padding: clamp(18px, 2.6vw, 34px);
+  background: #faf7f3;
+  border: 1px solid #e7ded3;
+  border-radius: 18px;
+}
+.associate-earnings table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.associate-earnings caption { text-align: left; font: 800 1.25rem/1.3 var(--font-display); letter-spacing: -.025em; margin-bottom: 18px; }
+.associate-earnings th, .associate-earnings td { text-align: right; padding: 12px 0; border-bottom: 1px solid #e4dbd0; }
+.associate-earnings th { color: var(--color-portfolio-muted); font-size: .8125rem; font-weight: 600; }
+.associate-earnings :is(th, td):first-child { text-align: left; }
+.associate-earnings tbody tr:last-child td { border: 0; padding-bottom: 0; }
+.associate-earnings td:last-child { color: #98420a; font-weight: 750; }
+
+@media (max-width: 760px) {
+  .associate-earnings { grid-template-columns: 1fr; grid-template-areas: "intro" "rates" "examples"; gap: 20px; }
 }
