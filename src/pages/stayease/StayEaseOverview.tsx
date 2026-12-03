@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Banknote,
@@ -176,12 +176,31 @@ const stayEaseTickerItems = [
 const StayEaseOverview = () => {
   const [activeRole, setActiveRole] = useState<RoleTab>('owner');
   const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
+  const [isSectionHovered, setIsSectionHovered] = useState<boolean>(false);
   const [openFaq, setOpenFaq] = useState<number>(0);
+  const hoverTimerRef = useRef<number | null>(null);
 
   const stepsList = activeRole === 'owner' ? ownerSteps : tenantSteps;
-  const activeStep = stepsList[activeStepIdx] || stepsList[0];
+
+  const clearHoverIntent = () => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => clearHoverIntent, []);
+
+  useEffect(() => {
+    if (isSectionHovered) return;
+    const timer = window.setInterval(() => {
+      setActiveStepIdx((prev) => (prev + 1) % stepsList.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [isSectionHovered, stepsList.length]);
 
   const handleRoleChange = (role: RoleTab) => {
+    clearHoverIntent();
     setActiveRole(role);
     setActiveStepIdx(0);
   };
@@ -334,6 +353,11 @@ const StayEaseOverview = () => {
       {/* ─── 2. Interactive 2-Column Numbered Workflow Showcase ──────────────── */}
       <section
         id="product-screens"
+        onMouseEnter={() => setIsSectionHovered(true)}
+        onMouseLeave={() => {
+          setIsSectionHovered(false);
+          clearHoverIntent();
+        }}
         className="bg-[#FAF9F6] border-b border-slate-200 scroll-mt-16"
       >
         <div className="max-w-6xl mx-auto px-6 py-20">
@@ -350,7 +374,7 @@ const StayEaseOverview = () => {
                   role="tab"
                   aria-selected={activeRole === 'owner'}
                   onClick={() => handleRoleChange('owner')}
-                  className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-target ${activeRole === 'owner'
+                  className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-300 cursor-target ${activeRole === 'owner'
                       ? 'bg-orange-600 text-white font-semibold shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                     }`}
@@ -362,7 +386,7 @@ const StayEaseOverview = () => {
                   role="tab"
                   aria-selected={activeRole === 'tenant'}
                   onClick={() => handleRoleChange('tenant')}
-                  className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-target ${activeRole === 'tenant'
+                  className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-300 cursor-target ${activeRole === 'tenant'
                       ? 'bg-orange-600 text-white font-semibold shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                     }`}
@@ -385,25 +409,51 @@ const StayEaseOverview = () => {
                     <button
                       key={step.title}
                       type="button"
-                      onClick={() => setActiveStepIdx(idx)}
-                      onMouseEnter={() => setActiveStepIdx(idx)}
-                      className={`w-full text-left py-4 flex items-start gap-4 bg-transparent transition-colors cursor-target ${isActive ? 'border-b-2 border-orange-600' : 'border-b border-slate-200'
-                        }`}
+                      onClick={() => {
+                        clearHoverIntent();
+                        setActiveStepIdx(idx);
+                      }}
+                      onMouseEnter={() => {
+                        clearHoverIntent();
+                        hoverTimerRef.current = window.setTimeout(() => {
+                          setActiveStepIdx(idx);
+                        }, 160);
+                      }}
+                      onMouseLeave={clearHoverIntent}
+                      className={`relative w-full text-left py-4 pl-3 pr-2 flex items-start gap-4 border-b border-slate-200 transition-all duration-500 ease-out cursor-target ${
+                        isActive ? 'bg-white/75' : 'bg-transparent hover:bg-white/40'
+                      }`}
                     >
                       <span
-                        className={`text-lg font-bold leading-none pt-0.5 shrink-0 tabular-nums ${isActive ? 'text-orange-600' : 'text-slate-400'
-                          }`}
+                        aria-hidden="true"
+                        className={`absolute left-0 top-3 bottom-3 w-0.5 rounded-full bg-orange-600 transition-all duration-500 ease-out ${
+                          isActive ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0'
+                        }`}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 -bottom-px h-0.5 bg-orange-600 origin-left transition-all duration-500 ease-out ${
+                          isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                        }`}
+                      />
+                      <span
+                        className={`text-lg font-bold leading-none pt-0.5 shrink-0 tabular-nums transition-colors duration-500 ease-out ${
+                          isActive ? 'text-orange-600' : 'text-slate-400'
+                        }`}
                       >
                         {idx + 1}
                       </span>
                       <div className="min-w-0">
                         <p
-                          className={`text-base tracking-tight ${isActive ? 'font-semibold text-slate-900' : 'font-medium text-slate-700'
-                            }`}
+                          className={`text-base tracking-tight transition-colors duration-500 ease-out ${
+                            isActive ? 'font-semibold text-slate-900' : 'font-medium text-slate-700'
+                          }`}
                         >
                           {step.title}
                         </p>
-                        <p className="text-sm text-slate-500 mt-0.5">{step.subtitle}</p>
+                        <p className="text-sm text-slate-500 mt-0.5 transition-colors duration-500 ease-out">
+                          {step.subtitle}
+                        </p>
                       </div>
                     </button>
                   );
@@ -414,21 +464,45 @@ const StayEaseOverview = () => {
             {/* Right Column: Large Crisp Preview Card */}
             <div className="lg:col-span-7">
               <div className="max-w-[660px] w-full mx-auto rounded-2xl bg-white border border-slate-200/90 shadow-[0_12px_35px_rgba(0,0,0,0.06)] overflow-hidden">
-                <div className="bg-[#0F131E] text-white px-5 py-3 flex items-center justify-between text-xs font-medium">
-                  <span>{activeStep.title}</span>
-                  <span className="text-slate-400">
+                <div className="bg-[#0F131E] text-white px-5 py-3 flex items-center justify-between gap-4 text-xs font-medium">
+                  <div className="relative h-4 flex-1 min-w-0">
+                    {stepsList.map((step, idx) => (
+                      <span
+                        key={step.title}
+                        aria-hidden={idx !== activeStepIdx}
+                        className={`absolute inset-0 truncate transition-opacity duration-500 ease-out ${
+                          idx === activeStepIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                        }`}
+                      >
+                        {step.title}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="text-slate-400 shrink-0">
                     {activeRole === 'owner' ? 'Owner Panel' : 'Tenant App'}
                   </span>
                 </div>
 
-                <img
-                  key={activeStep.src}
-                  src={activeStep.src}
-                  alt={activeStep.alt}
-                  loading="eager"
-                  decoding="sync"
-                  className="w-full max-h-[480px] object-contain bg-[#0B0F19] p-2 block"
-                />
+                <div className="relative h-[300px] sm:h-[400px] lg:h-[460px] bg-[#0B0F19] overflow-hidden">
+                  {stepsList.map((step, idx) => {
+                    const isActive = idx === activeStepIdx;
+                    return (
+                      <img
+                        key={step.src}
+                        src={step.src}
+                        alt={step.alt}
+                        aria-hidden={!isActive}
+                        loading="eager"
+                        decoding="sync"
+                        className={`absolute inset-0 w-full h-full object-contain bg-[#0B0F19] p-2 block transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isActive
+                            ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-10'
+                            : 'opacity-0 translate-y-2 scale-[0.99] pointer-events-none z-0'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
