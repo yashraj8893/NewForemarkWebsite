@@ -1,226 +1,414 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Check } from 'lucide-react';
+import {
+  ArrowRight,
+  BedDouble,
+  Camera,
+  Check,
+  CheckCircle2,
+  KeyRound,
+  ShieldCheck,
+  UserCheck,
+  Wrench,
+} from 'lucide-react';
 import { SEO } from '../../components/SEO';
 
-import addTenantImg from '../../assets/stayease/add-tenant.png';
-import rentTrackingImg from '../../assets/stayease/rent-tracking.png';
-import roomManagementImg from '../../assets/stayease/room-management.png';
-import tenantDocsImg from '../../assets/stayease/tenant-docs.png';
-import tenantIssuesImg from '../../assets/stayease/tenant-issues.png';
-import tenantPayRentImg from '../../assets/stayease/tenant-pay-rent.png';
-
-interface FeatureItem {
+interface FeatureCardItem {
   id: string;
-  windowLabel: string;
   eyebrow: string;
   title: string;
   copy: string;
-  bullets: string[];
-  src: string;
-  alt: string;
-  compactPortrait?: boolean;
+  renderPreview: () => ReactNode;
 }
 
-const featureModules: FeatureItem[] = [
+const floorPlanColumns = [
   {
-    id: 'room-bed-mapping',
-    windowLabel: 'Room & Bed Mapping',
-    eyebrow: '01 · OCCUPANCY',
-    title: 'Floor-by-floor bed visibility across sharing types',
-    copy: 'Track Ground, 1st, and 2nd floor rooms across Single, 2-Sharing, and 3-Sharing beds. Filter vacant beds immediately and assign incoming residents in one click.',
-    bullets: [
-      'Live vacant vs. occupied bed status per floor',
-      'Room-wise monthly rent and sharing capacity tags',
-      'One-tap bed assignment during resident check-in',
-    ],
-    src: roomManagementImg,
-    alt: 'StayEase Room Management screen showing Ground, 1st, and 2nd floor rooms with vacant Assign buttons',
+    floor: 'G-Floor',
+    beds: ['occupied', 'occupied', 'vacant'] as const,
   },
   {
-    id: 'rent-collections',
-    windowLabel: 'Rent & Collections',
+    floor: '1st Floor',
+    beds: ['occupied', 'occupied', 'occupied'] as const,
+  },
+  {
+    floor: '2nd Floor',
+    beds: ['occupied', 'vacant', 'occupied'] as const,
+  },
+];
+
+const OccupancyPreview = () => (
+  <>
+    <div className="flex items-center justify-between gap-2">
+      <span className="text-[11px] font-medium text-slate-400">Floor Plan · 9 Sample Beds</span>
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-[#F97316] text-white px-2.5 py-0.5 rounded-full transition-transform duration-300 group-hover:scale-105 group-hover:animate-pulse">
+        2 Beds Vacant
+      </span>
+    </div>
+
+    <div className="grid grid-cols-3 gap-2.5">
+      {floorPlanColumns.map((col) => (
+        <div
+          key={col.floor}
+          className="rounded-lg bg-[#1E2128] border border-slate-800 p-2.5 space-y-2"
+        >
+          <p className="text-[10px] font-semibold text-slate-300 text-center">{col.floor}</p>
+          <div className="flex flex-col gap-1.5">
+            {col.beds.map((status, idx) => (
+              <div
+                key={idx}
+                className={`h-7 rounded-md border flex items-center justify-center transition-colors duration-300 ${
+                  status === 'vacant'
+                    ? 'bg-[#F97316]/15 border-[#F97316]/60 text-[#F97316] group-hover:bg-[#F97316]/25'
+                    : 'bg-slate-800/80 border-slate-700/80 text-slate-500'
+                }`}
+              >
+                <BedDouble size={13} />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </>
+);
+
+const RentLedgerPreview = () => (
+  <>
+    <div className="flex items-start justify-between gap-2">
+      <div>
+        <p className="text-[11px] font-medium text-slate-400">Monthly Collection</p>
+        <p className="text-xl font-bold text-white tracking-tight mt-0.5">₹1,42,500 Collected</p>
+      </div>
+      <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+        On Track
+      </span>
+    </div>
+
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between text-[11px]">
+        <span className="text-slate-400">Collection Progress</span>
+        <span className="font-semibold text-emerald-400">
+          <span className="group-hover:hidden">78%</span>
+          <span className="hidden group-hover:inline">92%</span>
+        </span>
+      </div>
+      <div className="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+        <div className="h-full w-[78%] group-hover:w-[92%] rounded-full bg-emerald-500 transition-all duration-500 ease-out" />
+      </div>
+    </div>
+
+    <div className="grid grid-cols-2 gap-2">
+      <div className="rounded-lg bg-[#1E2128] border border-slate-800 px-2.5 py-2 flex items-center justify-between">
+        <span className="text-[11px] font-medium text-slate-200">Razorpay UPI</span>
+        <Check size={13} className="text-emerald-400 shrink-0" />
+      </div>
+      <div className="rounded-lg bg-[#1E2128] border border-slate-800 px-2.5 py-2 flex items-center justify-between">
+        <span className="text-[11px] font-medium text-slate-200">Cash Verified</span>
+        <Check size={13} className="text-emerald-400 shrink-0" />
+      </div>
+    </div>
+  </>
+);
+
+const OnboardingPreview = () => (
+  <>
+    <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center gap-2.5 min-w-0">
+        <div className="w-8 h-8 rounded-lg bg-[#F97316]/15 border border-[#F97316]/40 text-[#F97316] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+          <KeyRound size={15} />
+        </div>
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-white truncate">Room 103 · Single</p>
+          <p className="text-[11px] text-slate-400">₹11,000/mo</p>
+        </div>
+      </div>
+      <UserCheck size={15} className="text-slate-400 shrink-0" />
+    </div>
+
+    <div className="rounded-lg bg-[#1E2128] border border-slate-800 px-3 py-2.5 flex items-center justify-between text-[11px]">
+      <span className="text-slate-400">Security Deposit</span>
+      <span className="font-semibold text-white">₹22,000 · Assigned</span>
+    </div>
+
+    <div className="flex items-center justify-between gap-2 pt-1">
+      <span className="text-[11px] text-slate-400">Resident Credentials</span>
+      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md opacity-75 translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:bg-emerald-500/20 transition-all duration-300">
+        App Login Issued ✓
+      </span>
+    </div>
+  </>
+);
+
+const ResidentRentPreview = () => (
+  <div className="h-full flex items-center justify-center">
+    <div className="w-full rounded-xl bg-[#0F1115] border border-slate-700/80 p-3.5 space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            Tenant App
+          </p>
+          <p className="text-lg font-bold text-white tracking-tight mt-0.5">Rent Due: ₹8,500</p>
+        </div>
+        <span className="text-[10px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full whitespace-nowrap">
+          Due 5th
+        </span>
+      </div>
+
+      <div className="w-full py-2.5 px-3 rounded-lg bg-[#F97316] group-hover:bg-orange-400 text-white text-xs font-semibold flex items-center justify-between transition-all duration-300 group-hover:-translate-y-0.5 shadow-sm">
+        <span>Pay via Razorpay</span>
+        <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+      </div>
+
+      <p className="text-[10px] text-slate-400 text-center">
+        Or log offline cash · View PG notices
+      </p>
+    </div>
+  </div>
+);
+
+const RepairTicketPreview = () => (
+  <>
+    <div className="flex items-start justify-between gap-2">
+      <div className="flex items-center gap-2 min-w-0">
+        <div className="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center shrink-0">
+          <Wrench size={13} />
+        </div>
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-white truncate">#108 · Tap Leak</p>
+          <p className="text-[10px] text-slate-400">Room 201 · 2nd Floor</p>
+        </div>
+      </div>
+      <span className="text-[10px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full shrink-0">
+        High
+      </span>
+    </div>
+
+    <div className="rounded-lg bg-[#1E2128] border border-slate-800 px-3 py-2 flex items-center justify-between">
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-200">
+        <Camera size={13} className="text-[#F97316]" />
+        Photo Attached
+      </span>
+      <span className="text-[10px] text-slate-400">tap_leak.jpg</span>
+    </div>
+
+    <div className="flex items-center justify-between gap-2 pt-1">
+      <span className="text-[11px] text-slate-400">Status</span>
+      <div className="relative h-6 min-w-[96px]">
+        <span className="absolute inset-0 inline-flex items-center justify-center text-[11px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 rounded-md transition-opacity duration-300 group-hover:opacity-0 whitespace-nowrap">
+          In Progress
+        </span>
+        <span className="absolute inset-0 inline-flex items-center justify-center text-[11px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 rounded-md opacity-0 transition-opacity duration-300 group-hover:opacity-100 whitespace-nowrap">
+          Resolved ✓
+        </span>
+      </div>
+    </div>
+  </>
+);
+
+const KycPreview = () => (
+  <>
+    <div className="flex items-center justify-between gap-2">
+      <span className="text-xs font-semibold text-white">5-Document KYC Vault</span>
+      <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+        Verified
+      </span>
+    </div>
+
+    <div className="grid grid-cols-2 gap-1.5">
+      {['Aadhaar', 'Police NOC', 'Agreement', 'ID Card'].map((doc) => (
+        <div
+          key={doc}
+          className="rounded-lg bg-[#1E2128] border border-slate-800 px-2.5 py-1.5 flex items-center justify-between gap-1.5"
+        >
+          <span className="text-[11px] font-medium text-slate-200 truncate">{doc}</span>
+          <CheckCircle2 size={12} className="text-emerald-400 shrink-0" />
+        </div>
+      ))}
+    </div>
+
+    <div className="rounded-lg bg-slate-800/90 border border-slate-700 group-hover:border-[#F97316]/50 px-3 py-2 flex items-center justify-between transition-colors duration-300">
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-200 group-hover:text-orange-400 transition-colors duration-300">
+        <ShieldCheck size={14} className="text-[#F97316]" />
+        Access Revoke Ready
+      </span>
+      <span className="text-[10px] text-slate-400">On Exit</span>
+    </div>
+  </>
+);
+
+const featureCards: FeatureCardItem[] = [
+  {
+    id: 'room-bed-mapping',
+    eyebrow: '01 · OCCUPANCY',
+    title: 'Room & Bed Mapping',
+    copy: 'Track floor-wise rooms and spot vacant beds instantly.',
+    renderPreview: () => <OccupancyPreview />,
+  },
+  {
+    id: 'razorpay-cash-rent',
     eyebrow: '02 · COLLECTIONS',
-    title: 'Razorpay online rent and cash ledger in one place',
-    copy: 'View expected rent, collected totals, and overdue balances for the month. Log cash or direct UPI transfers alongside automated Razorpay payments.',
-    bullets: [
-      'Separate tracking for Razorpay online and cash receipts',
-      'Overdue status flags with one-click due reminders',
-      'Monthly rent collection totals and resident ledger',
-    ],
-    src: rentTrackingImg,
-    alt: 'StayEase Rent Tracking ledger with expected vs. collected totals, monthly bar chart, and payment mode split',
+    title: 'Razorpay & Cash Rent',
+    copy: 'Reconcile Razorpay online and offline cash rent in one ledger.',
+    renderPreview: () => <RentLedgerPreview />,
   },
   {
     id: 'tenant-onboarding',
-    windowLabel: 'Tenant Onboarding',
     eyebrow: '03 · ONBOARDING',
-    title: 'Assign beds, rent terms, and app logins in one form',
-    copy: "Keep property access strictly controlled. Set each resident's room, monthly rent, security deposit, due date, and login credentials directly from the owner panel.",
-    bullets: [
-      'Owner-issued username and password per tenant',
-      'Custom monthly rent, security deposit, and due day',
-      'Live resident card preview before saving',
-    ],
-    src: addTenantImg,
-    alt: 'StayEase Add New Tenant form with room assignment, rent terms, login credentials, and Tenant Preview card',
+    title: 'Tenant Onboarding',
+    copy: 'Assign rooms, rent, deposit, and tenant logins in one form.',
+    renderPreview: () => <OnboardingPreview />,
   },
   {
-    id: 'resident-mobile-app',
-    windowLabel: 'Tenant Mobile App',
+    id: 'resident-rent-app',
     eyebrow: '04 · RESIDENT APP',
-    title: 'One-tap rent payments and PG notices on mobile',
-    copy: 'Residents check their monthly rent due date, pay via Razorpay UPI/cards or record cash payments, and read PG announcements without calling the warden.',
-    bullets: [
-      'Itemized monthly rent summary with due date status',
-      'Choice of Razorpay checkout or Cash / Offline logging',
-      'Instant receipt confirmation updated for the owner',
-    ],
-    src: tenantPayRentImg,
-    alt: 'StayEase Pay Rent mobile screen showing Razorpay UPI/cards and Cash / Offline payment options',
-    compactPortrait: true,
+    title: 'Resident Rent App',
+    copy: 'Let tenants pay rent via Razorpay and view PG notices.',
+    renderPreview: () => <ResidentRentPreview />,
   },
   {
-    id: 'maintenance-repairs',
-    windowLabel: 'Maintenance & Repairs',
+    id: 'photo-repair-tickets',
     eyebrow: '05 · REPAIRS',
-    title: 'Photo-backed maintenance tickets from open to resolved',
-    copy: 'Tenants report plumbing, electrical, or cleaning issues with priority tags and photos, while owners update repair status in real time.',
-    bullets: [
-      'Categorized requests for Electrical, Plumbing, and Furniture',
-      'Priority labels (High, Medium, Low) with photo upload',
-      'Clear status progression visible to tenant and owner',
-    ],
-    src: tenantIssuesImg,
-    alt: 'StayEase Issues mobile screen showing Raise New Issue form, photo upload, and active repair tickets',
-    compactPortrait: true,
+    title: 'Photo Repair Tickets',
+    copy: 'Track photo-based maintenance complaints from open to resolved.',
+    renderPreview: () => <RepairTicketPreview />,
   },
   {
-    id: 'kyc-access-control',
-    windowLabel: 'KYC & Access Control',
+    id: 'digital-kyc-revoke',
     eyebrow: '06 · VERIFICATION',
-    title: 'Digital 5-document KYC vault and instant checkout revoke',
-    copy: 'Collect Aadhaar, Police NOC, Passport Photo, ID card, and Rent Agreement inside the app—and revoke app login immediately when a tenant vacates.',
-    bullets: [
-      '5-document KYC checklist (PDF, JPG, PNG up to 5 MB)',
-      'Owner verification badges for every uploaded document',
-      'Instant access revoke with 30-day record retention',
-    ],
-    src: tenantDocsImg,
-    alt: 'StayEase My Documents screens with 5-document KYC upload checklist and verification progress',
+    title: 'Digital KYC & Revoke',
+    copy: 'Verify 5 KYC documents online and revoke access on exit.',
+    renderPreview: () => <KycPreview />,
   },
 ];
 
 const StayEaseFeatures = () => {
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [visibleCards, setVisibleCards] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') {
+      const allVisible: Record<string, boolean> = {};
+      featureCards.forEach((card) => {
+        allVisible[card.id] = true;
+      });
+      setVisibleCards(allVisible);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const cardId = entry.target.getAttribute('data-card-id');
+          if (cardId) {
+            setVisibleCards((prev) => (prev[cardId] ? prev : { ...prev, [cardId]: true }));
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    cardRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="text-slate-900">
+    <div className="bg-[#FAF9F6] text-slate-900">
       <SEO
         title="Features | StayEase PG & Hostel Management"
-        description="Explore StayEase features for PG owners and tenants: floor-wise bed mapping, Razorpay and cash rent ledger, controlled tenant logins, photo repairs, and 5-document KYC verification."
+        description="Explore StayEase features: room and bed mapping, Razorpay and cash rent tracking, tenant onboarding, mobile payments, photo repair tickets, and digital KYC."
         canonicalUrl="https://foremark.in/products/stayease/features"
       />
 
-      {/* ─── 1. Clean Editorial Page Header ─────────────────────────────────── */}
-      <section className="bg-[#FAF9F6] border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-6 pt-16 pb-14">
-          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-orange-600">
-            STAYEASE FEATURES
-          </p>
-          <h1 className="text-4xl sm:text-5xl font-bold font-display tracking-[-0.025em] text-slate-900 mt-2.5 max-w-3xl leading-[1.1]">
-            Built for daily PG &amp; hostel operations.
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 mt-4 max-w-2xl leading-relaxed">
-            Every tool your warden, owner, and tenants need—from floor-wise bed mapping to Razorpay
-            rent reconciliation and KYC verification.
-          </p>
-        </div>
+      {/* ─── 1. Refined Editorial Header ─────────────────────────────────────── */}
+      <section className="max-w-7xl mx-auto px-6 pt-16 pb-12">
+        <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-orange-600">
+          STAYEASE FEATURES
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-bold font-display tracking-[-0.025em] text-slate-900 mt-2">
+          Features
+        </h1>
+        <p className="text-base text-slate-600 mt-3 max-w-2xl leading-relaxed">
+          Everything needed to run your PG daily—from floor-wise bed tracking and Razorpay rent to
+          repair tickets and tenant KYC.
+        </p>
       </section>
 
-      {/* ─── 2. Alternating 2-Column Feature Showcase ────────────────────────── */}
-      <section className="bg-white">
-        <div className="max-w-6xl mx-auto px-6 divide-y divide-slate-200/80">
-          {featureModules.map((mod, idx) => {
-            const swapColumns = idx % 2 === 1;
+      {/* ─── 2. Polished 3-Column Feature Grid ───────────────────────────────── */}
+      <section className="max-w-7xl mx-auto px-6 pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {featureCards.map((card, idx) => {
+            const isVisible = Boolean(visibleCards[card.id]);
             return (
               <div
-                key={mod.id}
-                id={mod.id}
-                className="py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center scroll-mt-20"
+                key={card.id}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                data-card-id={card.id}
+                style={{ transitionDelay: `${(idx % 3) * 80}ms` }}
+                className={`h-full transition-all duration-500 ease-out ${
+                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+                }`}
               >
-                {/* Text Column */}
-                <div className={`lg:col-span-5 ${swapColumns ? 'lg:order-2' : ''}`}>
-                  <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-orange-600 mb-3">
-                    {mod.eyebrow}
-                  </p>
-                  <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 tracking-tight leading-snug mb-4">
-                    {mod.title}
-                  </h2>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                    {mod.copy}
-                  </p>
-
-                  <ul className="space-y-2.5">
-                    {mod.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"
-                      >
-                        <Check size={16} className="text-orange-600 shrink-0 mt-0.5" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Screenshot Column */}
-                <div className={`lg:col-span-7 ${swapColumns ? 'lg:order-1' : ''}`}>
-                  <div className="rounded-xl border border-slate-200/90 shadow-[0_8px_24px_rgba(0,0,0,0.05)] overflow-hidden bg-[#0B0F19]">
-                    <div className="bg-[#0F131E] px-4 py-2.5 flex items-center justify-between text-xs text-slate-400">
-                      <span className="font-medium text-slate-200">{mod.windowLabel}</span>
-                      <span>StayEase</span>
-                    </div>
-                    <img
-                      src={mod.src}
-                      alt={mod.alt}
-                      loading="eager"
-                      decoding="sync"
-                      className={`w-full h-auto object-contain bg-[#0B0F19] block ${
-                        mod.compactPortrait ? 'max-h-[480px] py-3' : ''
-                      }`}
-                    />
+                <article
+                  id={card.id}
+                  className="group relative h-full bg-[#F3F2EE] hover:bg-white border border-slate-200/90 hover:border-orange-300 rounded-2xl p-6 flex flex-col justify-between overflow-hidden transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_14px_34px_rgba(15,23,42,0.08)] scroll-mt-20"
+                >
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-slate-400 group-hover:text-orange-600 transition-colors">
+                      {card.eyebrow}
+                    </p>
+                    <h2 className="text-xl font-bold font-display text-slate-900 tracking-tight mt-1">
+                      {card.title}
+                    </h2>
+                    <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{card.copy}</p>
                   </div>
-                </div>
+
+                  <div>
+                    <div className="mt-5 h-[220px] rounded-xl bg-[#16181D] text-white border border-slate-800 p-4 flex flex-col justify-between transition-transform duration-300 ease-out group-hover:-translate-y-1 tabular-nums">
+                      {card.renderPreview()}
+                    </div>
+
+                    <div className="opacity-0 translate-y-2 max-h-0 overflow-hidden group-hover:opacity-100 group-hover:translate-y-0 group-hover:max-h-14 group-hover:mt-4 group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:max-h-14 group-focus-within:mt-4 transition-all duration-300 ease-out">
+                      <Link
+                        to="/products/stayease/contact"
+                        className="w-full py-2.5 px-4 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold text-center block transition-colors cursor-target"
+                      >
+                        Get Started
+                      </Link>
+                    </div>
+                  </div>
+                </article>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* ─── 3. Minimalist Bottom CTA Section ────────────────────────────────── */}
-      <section className="bg-[#FAF9F6] border-t border-slate-200/80 py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 tracking-tight">
-                See every screen in a live walkthrough
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 mt-1.5">
-                Walk through the PG Owner Panel and Tenant App with our team.
-              </p>
-            </div>
-            <div className="flex items-center gap-6 shrink-0 flex-wrap">
-              <Link
-                to="/products/stayease/contact"
-                className="bg-orange-600 hover:bg-orange-700 text-white font-medium text-sm px-5 py-2.5 rounded-lg inline-flex items-center whitespace-nowrap transition-colors cursor-target"
-              >
-                Book walkthrough ↗
-              </Link>
-              <Link
-                to="/products/stayease/pricing"
-                className="text-sm font-medium text-slate-800 hover:text-orange-600 inline-flex items-center whitespace-nowrap transition-colors cursor-target"
-              >
-                View pricing ↗
-              </Link>
-            </div>
+      {/* ─── 3. Clean Bottom CTA Strip ──────────────────────────────────────── */}
+      <section className="max-w-7xl mx-auto px-6 pb-20">
+        <div className="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900 tracking-tight">
+            Walk through StayEase live with our team
+          </h2>
+          <div className="flex items-center gap-6 shrink-0 flex-wrap">
+            <Link
+              to="/products/stayease/contact"
+              className="bg-orange-600 hover:bg-orange-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap inline-flex items-center transition-colors cursor-target"
+            >
+              Book walkthrough ↗
+            </Link>
+            <Link
+              to="/products/stayease/pricing"
+              className="text-sm font-medium text-slate-800 hover:text-orange-600 whitespace-nowrap inline-flex items-center transition-colors cursor-target"
+            >
+              View pricing ↗
+            </Link>
           </div>
         </div>
       </section>
