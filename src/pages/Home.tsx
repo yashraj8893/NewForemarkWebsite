@@ -145,42 +145,42 @@ const homeProducts: {
   external?: boolean;
   logoSrc: string;
 }[] = [
-  {
-    title: 'InvoiceHub',
-    category: 'GST Billing & Field Sales',
-    description:
-      'Multi-company GST invoicing portal with keyboard-fast billing, Salesman Mobile App order sync, van loading lists, and GSTR-1 / 3B exports.',
-    href: 'https://invoicehub-website.vercel.app/',
-    external: true,
-    logoSrc: '/images/invoicehub-brand.svg',
-  },
-  {
-    title: 'StayEase',
-    category: 'PG & Hostel Management',
-    description:
-      'Rooms, monthly rent, photo-based maintenance issues, and 5-document tenant KYC managed across an Owner Web Panel and Tenant Mobile App.',
-    href: '/products/stayease',
-    logoSrc: '/images/stayease-brand.svg',
-  },
-  /* Temporarily hidden for initial deployment
-  {
-    title: 'Society Management',
-    category: 'Housing Society & RWA',
-    description:
-      'Guard App, Resident App, and Committee Dashboard for gate entries, monthly maintenance billing, complaint SLAs, and transparent RWA accounting.',
-    href: '/products/society-management',
-    icon: Building2,
-  },
-  {
-    title: 'Lawyer Firm Management',
-    category: 'Digital Case Diary',
-    description:
-      'Track court hearing dates, morning cause lists, encrypted case files, associate tasks, and client retainer billing in one searchable chamber board.',
-    href: '/products/lawyer-firm-management',
-    icon: Scale,
-  },
-  */
-];
+    {
+      title: 'InvoiceHub',
+      category: 'GST Billing & Field Sales',
+      description:
+        'Multi-company GST invoicing portal with keyboard-fast billing, Salesman Mobile App order sync, van loading lists, and GSTR-1 / 3B exports.',
+      href: 'https://invoicehub-website.vercel.app/',
+      external: true,
+      logoSrc: '/images/invoicehub-brand.svg',
+    },
+    {
+      title: 'StayEase',
+      category: 'PG & Hostel Management',
+      description:
+        'Rooms, monthly rent, photo-based maintenance issues, and 5-document tenant KYC managed across an Owner Web Panel and Tenant Mobile App.',
+      href: '/products/stayease',
+      logoSrc: '/images/stayease-brand.svg',
+    },
+    /* Temporarily hidden for initial deployment
+    {
+      title: 'Society Management',
+      category: 'Housing Society & RWA',
+      description:
+        'Guard App, Resident App, and Committee Dashboard for gate entries, monthly maintenance billing, complaint SLAs, and transparent RWA accounting.',
+      href: '/products/society-management',
+      icon: Building2,
+    },
+    {
+      title: 'Lawyer Firm Management',
+      category: 'Digital Case Diary',
+      description:
+        'Track court hearing dates, morning cause lists, encrypted case files, associate tasks, and client retainer billing in one searchable chamber board.',
+      href: '/products/lawyer-firm-management',
+      icon: Scale,
+    },
+    */
+  ];
 
 const ProductsSection = () => (
   <section id="products" className="py-16 sm:py-24 md:py-28">
@@ -212,7 +212,7 @@ const ProductsSection = () => (
                 <img
                   src={product.logoSrc}
                   alt={product.title}
-                  className="h-9 w-auto object-contain"
+                  className="h-12 w-auto object-contain"
                 />
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#8a8077]">
                   {product.category}
@@ -223,7 +223,7 @@ const ProductsSection = () => (
                 {product.title}
               </h3>
 
-              <p className="text-[#5c544d] text-sm sm:text-base leading-relaxed mb-7">
+              <p className="text-[#5c544d] text-sm sm:text-base leading-relaxed mb-4">
                 {product.description}
               </p>
             </div>
