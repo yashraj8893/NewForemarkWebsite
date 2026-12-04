@@ -1,4 +1,4 @@
-import { submitEnquiry } from '../lib/submitEnquiry';
+import { submitContactEnquiry } from '../lib/submitContactEnquiry';
 import { useState, useEffect, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -69,9 +69,8 @@ const ContactPage = () => {
 
     setStatus('sending');
     try {
-      // Static site: deliver submissions to hello@foremark.in via FormSubmit
-      await submitEnquiry({
-        _subject: `New contact enquiry from ${data.get('name')} — foremark.in`,
+      await submitContactEnquiry({
+        subject: `New contact enquiry from ${data.get('name')} — foremark.in`,
         name: data.get('name'),
         email: data.get('email'),
         service: serviceLabel,

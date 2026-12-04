@@ -180,20 +180,20 @@ const AssociateProgramPage = () => {
           className="associate-partner-grid"
         >
           {[
-            { icon: Handshake, number: "01", title: "You bring, we close", desc: "No sales pressure on you. We'll handle the entire pitch and negotiation process ourselves.", note: "Pitch · negotiation · close", width: "wide" },
-            { icon: Receipt, number: "02", title: "Paid on payment receipt", desc: "Your commission is settled the moment the client pays — not after months of project delivery.", note: "Settlement begins when the client pays", width: "narrow" },
-            { icon: Users, number: "03", title: "Team of 15", desc: "A dedicated team of professionals handles every project with a dedicated project manager assigned.", note: "A dedicated project manager on each project", width: "narrow" },
-            { icon: TrendingUp, number: "04", title: "No cap on income", desc: "Refer 1 client or 10 — there's no limit. Every deal you bring closes is money in your pocket.", note: "One referral or ten: no referral ceiling", width: "wide" },
-            { icon: Headset, number: "05", title: "We support you", desc: "Not sure how to pitch? We'll get on a call with you and your client together if needed.", note: "A joint call with your client is available", width: "wide" },
-            { icon: Building2, number: "06", title: "Any industry", desc: "Retail, education, food, healthcare, finance — we build for any industry, so any business is a potential client.", note: "Retail · education · food · healthcare · finance", width: "narrow" }
+            { icon: Handshake, title: "You bring, we close", desc: "No sales pressure on you. We'll handle the entire pitch and negotiation process ourselves.", note: "Pitch · negotiation · close", width: "wide" },
+            { icon: Receipt, title: "Paid on payment receipt", desc: "Your commission is settled the moment the client pays — not after months of project delivery.", note: "Settlement begins when the client pays", width: "narrow" },
+            { icon: Users, title: "Team of 15", desc: "A dedicated team of professionals handles every project with a dedicated project manager assigned.", note: "A dedicated project manager on each project", width: "narrow" },
+            { icon: TrendingUp, title: "No cap on income", desc: "Refer 1 client or 10 — there's no limit. Every deal you bring closes is money in your pocket.", note: "One referral or ten: no referral ceiling", width: "wide" },
+            { icon: Headset, title: "We support you", desc: "Not sure how to pitch? We'll get on a call with you and your client together if needed.", note: "A joint call with your client is available", width: "wide" },
+            { icon: Building2, title: "Any industry", desc: "Retail, education, food, healthcare, finance — we build for any industry, so any business is a potential client.", note: "Retail · education · food · healthcare · finance", width: "narrow" }
           ].map((item) => (
             <motion.article
-              key={item.number}
+              key={item.title}
               variants={staggerItem}
               className={`associate-partner-card associate-partner-card--${item.width}`}
             >
               <div className="associate-partner-card__main">
-                <span className="associate-partner-card__index">{item.number}<item.icon size={21} strokeWidth={1.6} aria-hidden="true" /></span>
+                <span className="associate-partner-card__icon"><item.icon size={21} strokeWidth={1.6} aria-hidden="true" /></span>
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
               </div>

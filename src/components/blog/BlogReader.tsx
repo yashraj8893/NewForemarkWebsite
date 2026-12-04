@@ -173,17 +173,19 @@ export const BlogReader: React.FC<BlogReaderProps> = ({ post, isOpen, onClose })
               className="flex-1 overflow-y-auto overflow-x-hidden focus:outline-none"
               tabIndex={0}
             >
-              {/* Cinematic Cover Banner */}
-              <div className="blog-reader-visual relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[21/7] bg-[#1a1816] overflow-hidden flex items-center justify-center">
-                <div className="blog-original-cover"><BlogCover theme={post.coverTheme} className="h-full w-full object-cover scale-[1.02]" /></div>
-                <div className="blog-desktop-cover"><EditorialArtwork post={post} /></div>
-                <div className="blog-reader-fade absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent pointer-events-none" />
+              {/* Cover aligns with the article's responsive content gutters */}
+              <div className="blog-content-shell mx-auto w-full max-w-[1320px]">
+                <div className="blog-reader-visual relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[21/7] bg-[#1a1816] overflow-hidden flex items-center justify-center rounded-[4px]">
+                  <div className="blog-original-cover"><BlogCover theme={post.coverTheme} className="h-full w-full object-cover scale-[1.02]" /></div>
+                  <div className="blog-desktop-cover"><EditorialArtwork post={post} /></div>
+                  <div className="blog-reader-fade absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent pointer-events-none" />
 
-                {/* Floating category badge on banner */}
-                <div className="absolute bottom-4 inset-x-0 z-10 blog-content-shell mx-auto w-full max-w-[1320px]">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-portfolio-gold bg-white/95 backdrop-blur-md border border-portfolio-gold/30 px-3.5 py-1 rounded-full shadow-md">
-                    {post.category}
-                  </span>
+                  {/* Floating category badge on banner */}
+                  <div className="absolute bottom-4 left-4 z-10">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-portfolio-gold bg-white/95 backdrop-blur-md border border-portfolio-gold/30 px-3.5 py-1 rounded-full shadow-md">
+                      {post.category}
+                    </span>
+                  </div>
                 </div>
               </div>
 
