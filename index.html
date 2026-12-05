@@ -6,9 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Foremark Technologies</title>
     <meta name="description" content="Foremark Technologies designs and engineers intelligent digital systems that help companies build, scale, and automate modern technology platforms." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+      if (location.pathname === '/') {
+        const link = document.createElement('link');
+        link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+        link.href = matchMedia('(max-width: 767px)').matches ? '/projects-mobile/project1.webp' : '/projects/project1.webp';
+        document.head.appendChild(link);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -61,3 +61,15 @@
   .automation-design .orbit:before { inset:7.4%; box-shadow:0 0 22px rgba(234,112,8,.22), 0 12px 24px rgba(18,17,16,.08); }
   .automation-design .ring-two { filter:none; }
 }
+
+/* Keep the mobile shape morph while reducing the filtered layers around it. */
+@media (max-width:767px) {
+  .automation-design .plates, .automation-design .ring-two { filter:none; }
+  .automation-design .plates .plate { transition:clip-path .48s cubic-bezier(.22,1,.36,1), border-radius .48s cubic-bezier(.22,1,.36,1), transform .35s ease, background .18s ease; }
+  .automation-design .stage-icon { box-shadow:none; }
+}
+/* Remove the stacked backing cards on phones; keep the face and rim morph. */
+@media (max-width:767px) {
+  .automation-design .plates .plate-back,
+  .automation-design .plates .plate-mid { display: none; }
+}

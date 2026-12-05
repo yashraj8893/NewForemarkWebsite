@@ -181,7 +181,7 @@ const ProjectsPage = () => {
               <div className="flex -space-x-3">
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-[3px] border-white bg-[#f8f6f3] overflow-hidden shadow-md">
-                    <img loading="lazy" decoding="async" src={`https://i.pravatar.cc/150?u=acc${i}`} alt="Client" className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={`/avatars/acc${i}.jpg`} alt="Client" className="w-full h-full object-cover" />
                   </div>
                 ))}
               </div>
@@ -254,11 +254,14 @@ const ProjectsPage = () => {
                   </div>
 
                   <div className="relative w-full h-full rounded-t-xl overflow-hidden shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] transition-transform duration-[1.2s] ease-[0.16,1,0.3,1] group-hover/card:scale-110 bg-[#f8f6f3]">
-                    <img loading="lazy" decoding="async"
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover object-top"
-                    />
+                    <picture className="contents">
+                      <source media="(max-width: 767px)" srcSet={project.image.replace('/projects/', '/projects-mobile/')} type="image/webp" />
+                      <img loading="lazy" decoding="async" width="1254" height="1254"
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </picture>
                     <div className="absolute inset-0 ring-1 ring-inset ring-black/[0.05] rounded-xl pointer-events-none" />
                   </div>
                 </div>

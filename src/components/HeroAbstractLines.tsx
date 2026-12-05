@@ -9,7 +9,7 @@ import { motion } from 'framer-motion';
  * - Shaded orange hero line with physical cast shadow and luminous amber radiance
  * - Confined cleanly to the upper hero copy area (fades out completely above the carousel)
  * - Zero overlap onto the carousel banners
- * - GPU-accelerated, locked 60-120 FPS
+ * - Animations designed to run smoothly across devices
  */
 export const HeroAbstractLines: React.FC = () => {
   // Refined track palette for white and orange theme
@@ -72,7 +72,7 @@ export const HeroAbstractLines: React.FC = () => {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="xMidYMid slice"
-        className="w-full h-full object-cover will-change-transform"
+        className="w-full h-full object-cover"
         aria-hidden="true"
       >
         <defs>
@@ -143,9 +143,7 @@ export const HeroAbstractLines: React.FC = () => {
                   stroke={t.stroke}
                   strokeWidth={t.width}
                   strokeLinecap="round"
-                  style={{
-                    filter: 'drop-shadow(0 6px 18px rgba(234, 112, 8, 0.35)) drop-shadow(0 0 10px rgba(234, 112, 8, 0.25))',
-                  }}
+                  className="hero-orange-line"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 1 }}
                   transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
@@ -191,9 +189,7 @@ export const HeroAbstractLines: React.FC = () => {
                   stroke={t.stroke}
                   strokeWidth={t.width}
                   strokeLinecap="round"
-                  style={{
-                    filter: 'drop-shadow(0 6px 18px rgba(234, 112, 8, 0.35)) drop-shadow(0 0 10px rgba(234, 112, 8, 0.25))',
-                  }}
+                  className="hero-orange-line"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 1 }}
                   transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}

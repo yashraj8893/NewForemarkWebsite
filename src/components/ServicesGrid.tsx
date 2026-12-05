@@ -6,7 +6,7 @@ import { Smartphone, MousePointer2, Terminal, Server, Database, Cloud, HardDrive
 
 // Hook: true when viewport is ≤767px (mobile)
 const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches);
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 768px)');
     setIsMobile(mql.matches);
@@ -21,6 +21,7 @@ const ServiceCard = ({ title, desc, href, index, children, className }: { title:
   const isMobile = useIsMobile();
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovering, setIsHovering] = useState(false);
+  const cardNearViewport = useInView(cardRef, { margin: "200px" });
   
   // Spotlight effect
   const mouseX = useMotionValue(0);
@@ -93,7 +94,7 @@ const ServiceCard = ({ title, desc, href, index, children, className }: { title:
           />
         )}
 
-        {children}
+        {(!isMobile || cardNearViewport) && children}
       </motion.div>
       <div className="mt-auto px-1 sm:px-0">
         <h3 className="text-sm sm:text-[15px] md:text-[0.92rem] lg:text-[1.02rem] xl:text-[1.14rem] 2xl:text-[1.24rem] font-bold font-display mb-1.5 sm:mb-2 tracking-tight transition-colors duration-500 text-[#121110] whitespace-nowrap">
@@ -246,8 +247,8 @@ export const WebsiteAnimation = () => {
                      className="p-4 rounded-md border border-[#E5E7EB] bg-[#F9FAFB] flex flex-col items-center justify-center gap-2 relative overflow-hidden shrink-0"
                    >
                        {/* Text Loading Animation */}
-                       <motion.div animate={{ width: ["0%", "0%", "60%", "60%", "60%"] }} transition={{ duration: d, times: [0, 0.28, 0.32, 0.35, 1], repeat: Infinity, ease: "easeOut" }} className="h-3 bg-[#1F1F1F] rounded-full" />
-                       <motion.div animate={{ width: ["0%", "0%", "40%", "40%", "40%"] }} transition={{ duration: d, times: [0, 0.3, 0.34, 0.37, 1], repeat: Infinity, ease: "easeOut" }} className="h-2 bg-[#9CA3AF] rounded-full" />
+                       <motion.div animate={{ scaleX: [0, 0, 1, 1, 1] }} transition={{ duration: d, times: [0, 0.28, 0.32, 0.35, 1], repeat: Infinity, ease: "easeOut" }} className="w-[60%] origin-center h-3 bg-[#1F1F1F] rounded-full" />
+                       <motion.div animate={{ scaleX: [0, 0, 1, 1, 1] }} transition={{ duration: d, times: [0, 0.3, 0.34, 0.37, 1], repeat: Infinity, ease: "easeOut" }} className="w-[40%] origin-center h-2 bg-[#9CA3AF] rounded-full" />
                        {/* Button fading in */}
                        <motion.div animate={{ opacity: [0, 0, 1, 1, 1], y: [4, 4, 0, 0, 0] }} transition={{ duration: d, times: [0, 0.34, 0.37, 0.4, 1], repeat: Infinity, ease: "easeOut" }} className="mt-1 w-16 h-5 bg-[#1F1F1F] rounded-[4px]" />
                    </motion.div>
@@ -255,7 +256,7 @@ export const WebsiteAnimation = () => {
                    {/* Dropped Grid Component */}
                    <motion.div 
                      initial={{ opacity: 0 }}
-                     animate={{ opacity: [0, 0, 1, 1, 1], scale: [0.95, 0.95, 1, 1, 1], height: [0, 0, "auto", "auto", "auto"] }}
+                     animate={{ opacity: [0, 0, 1, 1, 1], scale: [0.95, 0.95, 1, 1, 1] }}
                      transition={{ duration: d, times: [0, 0.77, 0.78, 0.81, 1], repeat: Infinity }}
                      className="flex flex-wrap gap-2"
                    >
@@ -647,9 +648,9 @@ export const WebAndSoftwareAnimation = ({ isHero = false }: { isHero?: boolean }
              <div className="bg-white border border-[#E5E7EB] rounded-lg p-2.5 shadow-sm flex items-center justify-between">
                 <div className="flex flex-col gap-1 flex-1">
                    <motion.div 
-                     animate={{ width: ["40%", "70%", "70%", "40%"] }} 
+                     animate={{ scaleX: [4 / 7, 1, 1, 4 / 7] }}
                      transition={{ duration: d, repeat: Infinity, ease: "easeInOut" }} 
-                     className="h-2.5 bg-[#1F1F1F] rounded-full" 
+                     className="w-[70%] origin-left h-2.5 bg-[#1F1F1F] rounded-full"
                    />
                    <div className="w-24 h-1.5 bg-[#D1D5DB] rounded-full" />
                 </div>
@@ -716,10 +717,9 @@ const ServicesGrid = () => {
   const isInView = useInView(sectionRef, { margin: "200px" });
   const isMobile = useIsMobile();
 
-  // Desktop illustrations use many JS-driven animations. Mount them only near
-  // the viewport, while leaving the existing mobile behaviour unchanged.
+  // Do not run the JS-driven illustrations when the section is far offscreen.
   const shouldPause = isMobile && !isInView;
-  const showIllustrations = isMobile || isInView;
+  const showIllustrations = isInView;
 
   return (
     <section

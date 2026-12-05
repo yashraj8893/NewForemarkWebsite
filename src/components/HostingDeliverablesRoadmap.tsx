@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './HostingMobile.css';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Cloud,
   Server,
@@ -513,18 +512,13 @@ export const HostingDeliverablesRoadmap = () => {
 
           {/* Active Step Card */}
           <div className="relative">
-            <AnimatePresence mode="wait">
               {(() => {
                 const step = journeySteps[activeMobileIdx];
                 const IconComp = step.icon;
 
                 return (
-                  <motion.div
+                  <div
                     key={step.id}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -14 }}
-                    transition={{ duration: 0.3 }}
                     className="p-6 rounded-2xl bg-white border-2 border-[#ea7008]/40 shadow-[0_8px_30px_rgba(234,112,8,0.15)] text-left"
                   >
                     <div className="flex items-center justify-between mb-4">
@@ -597,10 +591,9 @@ export const HostingDeliverablesRoadmap = () => {
                         </button>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })()}
-            </AnimatePresence>
           </div>
         </div>
 

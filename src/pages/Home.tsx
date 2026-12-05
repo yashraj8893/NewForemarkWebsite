@@ -1,5 +1,6 @@
 import { usePauseOffscreenAnimations } from '../hooks/usePauseOffscreenAnimations';
-import { motion } from 'framer-motion';
+import { motion, useAnimationControls, useInView, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
 import { HeroAbstractLines } from '../components/HeroAbstractLines';
 import ServicesGrid from '../components/ServicesGrid';
@@ -49,6 +50,18 @@ const carouselImages = [
 ];
 
 const Hero = () => {
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const showcaseInView = useInView(showcaseRef, { margin: '100px' });
+  const showcaseMotion = useAnimationControls();
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    if (showcaseInView && !reduceMotion) {
+      void showcaseMotion.start({ x: ['-50%', '0%'], transition: { duration: 45, repeat: Infinity, ease: 'linear' } });
+    } else {
+      showcaseMotion.stop();
+    }
+    return () => showcaseMotion.stop();
+  }, [showcaseInView, showcaseMotion, reduceMotion]);
   return (
     <section className="relative w-full min-h-screen -mt-24 sm:-mt-28 pt-28 sm:pt-36 pb-16 sm:pb-20 flex flex-col items-center justify-between overflow-hidden">
       {/* Handcrafted Retro-Modern Geometric Shaded Lines Background */}
@@ -87,16 +100,12 @@ const Hero = () => {
       </div>
 
       {/* The Signature: Real Product Showcase Carousel */}
-      <div className="w-full relative z-20 overflow-hidden mt-8 sm:mt-12 pb-12 [mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_95%,transparent_100%)] no-cursor">
+      <div ref={showcaseRef} className="w-full relative z-20 overflow-hidden mt-8 sm:mt-12 pb-12 [mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_95%,transparent_100%)] no-cursor">
         <motion.div
-          className="flex gap-6 whitespace-nowrap will-change-transform"
-          animate={{ x: ["-50%", "0%"] }}
-          transition={{
-            duration: 45,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-          style={{ width: "fit-content", transform: "translateZ(0)" }}
+          className="flex gap-6 whitespace-nowrap"
+          initial={{ x: '-50%' }}
+          animate={showcaseMotion}
+          style={{ width: "fit-content" }}
         >
           {[...carouselImages, ...carouselImages].map((item, i) => (
             <div
@@ -122,12 +131,16 @@ const Hero = () => {
 
               {/* Product Viewport */}
               <div className="relative flex-1 w-full overflow-hidden bg-[#f8f6f3]">
+                <picture className="contents">
+                <source media="(max-width: 767px)" srcSet={item.src.replace('/projects/', '/projects-mobile/')} type="image/webp" />
                 <img
                   src={item.src}
                   alt={item.alt}
-                  loading="lazy"
+                  width="1254" height="1254" decoding="async"
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/slide:scale-105 opacity-90 group-hover/slide:opacity-100"
                 />
+                </picture>
               </div>
             </div>
           ))}
@@ -349,55 +362,55 @@ const testimonials = [
   {
     name: "Arjun Mehta",
     role: "CTO, Regius Care",
-    avatar: "https://i.pravatar.cc/150?u=arjun1",
+    avatar: "/avatars/arjun1.jpg",
     text: "Foremark didn't just build us a website — they engineered a system. The attention to performance and detail was unlike any agency we'd worked with before."
   },
   {
     name: "Priya Nair",
     role: "Founder, CenterSpread",
-    avatar: "https://i.pravatar.cc/150?u=priya2",
+    avatar: "/avatars/priya2.jpg",
     text: "Our content platform went from a slow WordPress nightmare to a blazing-fast React app in under 6 weeks. The team communicates like engineers, not salespeople."
   },
   {
     name: "Rohan Kapoor",
     role: "Managing Partner, Sharma & Associates",
-    avatar: "https://i.pravatar.cc/150?u=rohan3",
+    avatar: "/avatars/rohan3.jpg",
     text: "We needed a secure client portal for our law firm. Foremark understood the compliance requirements without us having to over-explain. Delivered exactly what we asked."
   },
   {
     name: "Sneha Iyer",
     role: "Product Lead, FinTrack",
-    avatar: "https://i.pravatar.cc/150?u=sneha4",
+    avatar: "/avatars/sneha4.jpg",
     text: "The dashboard they built handles real-time data for thousands of users without breaking a sweat. I was skeptical of a smaller team, but they proved me wrong on every metric."
   },
   {
     name: "Dev Anand",
     role: "CEO, Luxe Wear",
-    avatar: "https://i.pravatar.cc/150?u=dev5",
+    avatar: "/avatars/dev5.jpg",
     text: "Our conversion rate went up 40% after the redesign. They didn't just make it pretty — they thought about the checkout flow, the load times, everything."
   },
   {
     name: "Kavya Reddy",
     role: "Operations Head, DataFlow",
-    avatar: "https://i.pravatar.cc/150?u=kavya6",
+    avatar: "/avatars/kavya6.jpg",
     text: "The automation workflows Foremark built have saved us 20+ hours a week. It's not magic — it's just really good engineering. They understand business, not just code."
   },
   {
     name: "Nikhil Sharma",
     role: "Startup Founder",
-    avatar: "https://i.pravatar.cc/150?u=nikhil7",
+    avatar: "/avatars/nikhil7.jpg",
     text: "I came in with a rough idea and a tight deadline. They scoped it properly, pushed back on what didn't make sense, and shipped a clean MVP in 3 weeks. 10/10."
   },
   {
     name: "Aisha Khan",
     role: "Marketing Director, Aurora Legal",
-    avatar: "https://i.pravatar.cc/150?u=aisha8",
+    avatar: "/avatars/aisha8.jpg",
     text: "Every other agency gave us templates. Foremark gave us something we actually own. The site feels like us — not like a theme someone slapped our logo on."
   },
   {
     name: "Vikram Joshi",
     role: "Tech Lead, SaaS Startup",
-    avatar: "https://i.pravatar.cc/150?u=vikram9",
+    avatar: "/avatars/vikram9.jpg",
     text: "They inherited our messy codebase and didn't complain once. Cleaned it up, added proper CI/CD, and now our deploys take 2 minutes instead of 2 hours."
   },
 ];
@@ -428,7 +441,7 @@ const TestimonialsSection = () => {
     <section ref={sectionRef} className="py-20 sm:py-28 md:py-36 w-screen relative left-1/2 -translate-x-1/2 flex items-center justify-center bg-transparent">
 
       {/* Subconscious ambient warmth */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-portfolio-gold/[0.04] blur-[120px] rounded-full pointer-events-none" />
+      <div className="testimonial-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-portfolio-gold/[0.04] blur-[120px] rounded-full pointer-events-none" />
 
       {/* Grid Container */}
       <div className="relative w-full max-w-[1280px] mx-auto overflow-hidden h-[500px] sm:h-[600px] md:h-[750px] [mask-image:linear-gradient(to_bottom,transparent_0%,black_5%,black_95%,transparent_100%)]">

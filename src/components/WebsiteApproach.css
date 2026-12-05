@@ -91,3 +91,29 @@
   .wa-mobile-stage .wa-dots button::after { content:''; position:absolute; inset:-10px -2px; }
   .wa-mobile-choice:focus-visible { outline:2px solid #ea7008; outline-offset:3px; }
 }
+
+/* Preserve shape morphing on phones while avoiding expensive animated shadows. */
+@media (max-width: 767px) {
+  .wa-mobile-shape-button { filter: none; }
+  .wa-mobile-shape-button .wa-shape { transition: clip-path .48s cubic-bezier(.22,1,.36,1), border-radius .48s cubic-bezier(.22,1,.36,1), transform .35s ease, background .18s ease; }
+  .wa-mobile-choice.is-active .wa-mobile-choice-icon { filter: none; }
+}
+/* On phones, show just the morphing face and its outline, not the stacked cards. */
+@media (max-width: 767px) {
+  .wa-mobile-shape-button .wa-peek,
+  .wa-mobile-shape-button .wa-plate { display: none; }
+}
+/* Touch devices can retain :hover after a tap. Prevent the desktop glow from
+   reintroducing an animated drop-shadow while the shape is morphing. */
+@media (max-width: 767px) {
+  .wa-mobile-shape-button,
+  .wa-mobile-shape-button:hover,
+  .wa-mobile-shape-button:focus-visible { filter: none; transform: none; }
+  .wa-mobile-shape-button:hover .wa-icon,
+  .wa-mobile-shape-button:focus-visible .wa-icon { box-shadow: none; }
+}
+
+/* Keep text out of the changing clipping surface on mobile. */
+@media (max-width: 767px) {
+  .wa-mobile-face-content { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+}

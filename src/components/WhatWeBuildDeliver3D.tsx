@@ -157,7 +157,7 @@ export const WhatWeBuildDeliver3D = () => {
   return (
     <section className="py-20 sm:py-28 relative overflow-hidden bg-transparent select-none">
       {/* Ambient Radial Orange Lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-r from-[#ea7008]/[0.06] via-[#ea7008]/[0.03] to-transparent blur-[120px] pointer-events-none rounded-full z-0" />
+      <div className="build-ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-r from-[#ea7008]/[0.06] via-[#ea7008]/[0.03] to-transparent blur-[120px] pointer-events-none rounded-full z-0" />
 
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 md:px-16 relative z-10">
         

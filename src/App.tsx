@@ -1,11 +1,12 @@
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import Footer from './components/Footer';
-import TargetCursor from './components/TargetCursor';
 import { useEffect, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SmoothScrollProvider, useLenis } from './components/SmoothScroll';
+
+const TargetCursor = lazy(() => import('./components/TargetCursor'));
 
 // Route-level code splitting: visitors only download the page they open
 const Home = lazy(() => import('./pages/Home'));
@@ -128,7 +129,7 @@ const Navbar = () => {
     <>
       <nav className={`relative ${isMobileMenuOpen ? "z-[70]" : "z-50"} flex items-center justify-between px-6 py-5 sm:py-6 pointer-events-auto max-w-7xl mx-auto w-full`}>
         <Link to="/" className="flex flex-col cursor-pointer cursor-target z-50 shrink-0">
-          <img loading="lazy" decoding="async" src="/Foremark_Logo_-removebg-preview.png" alt="Foremark" className="h-10 md:h-11 w-auto object-contain" />
+          <img loading="eager" decoding="async" width="160" height="160" src="/foremark-header-logo.webp" alt="Foremark" className="h-10 md:h-11 w-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}
@@ -221,7 +222,7 @@ const Navbar = () => {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
             id="mobile-navigation"
-            className="fixed inset-0 z-[60] bg-white/98 backdrop-blur-2xl flex flex-col items-center justify-start overflow-y-auto pt-20 pb-12 px-8 text-[#121110]"
+            className="fixed inset-0 z-[60] bg-white flex flex-col items-center justify-start overflow-y-auto pt-20 pb-12 px-8 text-[#121110]"
           >
             <div className="flex flex-col items-center gap-6 text-lg sm:text-xl font-bold tracking-tight text-center">
               {navLinks.map((link) => (
@@ -291,17 +292,25 @@ const Navbar = () => {
 
 function App() {
   const location = useLocation();
+  const [useDesktopCursor, setUseDesktopCursor] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setUseDesktopCursor(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   return (
     <SmoothScrollProvider>
       <div className="relative min-h-screen bg-white text-[#1a1816] selection:bg-[#ea7008] selection:text-white font-sans overflow-x-clip">
-        <TargetCursor
+        {useDesktopCursor && <Suspense fallback={null}><TargetCursor
           key={location.pathname}
           targetSelector=".cursor-target, a, button, input, textarea"
           spinDuration={2}
           hideDefaultCursor={true}
           parallaxOn={true}
           hoverDuration={0.5}
-        />
+        /></Suspense>}
         <div className="grainy-overlay" />
         
         {/* Global Ambient Orange Light Spots */}

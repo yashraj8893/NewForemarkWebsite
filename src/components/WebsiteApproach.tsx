@@ -18,7 +18,11 @@ export function WebsiteApproach({ service, items: itemOverride, heading }: { ser
         setSelected(index);
         if (timer.current) clearTimeout(timer.current);
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced) { setDisplayed(index); setLeaving(false); return; }
+        // The desktop panel is hidden on phones; update it in the same render
+        // instead of scheduling a second update during the mobile morph.
+        if (reduced || window.matchMedia('(max-width: 767px)').matches) {
+            setDisplayed(index); setLeaving(false); return;
+        }
         setLeaving(true);
         timer.current = setTimeout(() => { setDisplayed(index); setLeaving(false); }, 110);
     }
@@ -61,7 +65,8 @@ export function WebsiteApproach({ service, items: itemOverride, heading }: { ser
                             <span aria-hidden="true" className={`wa-shape wa-peek wa-${shapes[next % shapes.length]}`} />
                             <span aria-hidden="true" className={`wa-shape wa-plate wa-${shape}`} />
                             <span aria-hidden="true" className={`wa-shape wa-outline wa-${shape}`} />
-                            <span className={`wa-shape wa-face wa-${shape}`}>
+                            <span aria-hidden="true" className={`wa-shape wa-face wa-${shape}`} />
+                            <span className="wa-mobile-face-content">
                                 <span className="wa-content">
                                     <span className="wa-icon"><MobileIcon size={21} aria-hidden="true" /></span>
                                     <span className="wa-label">FOREMARK STANDARD</span>

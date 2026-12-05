@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import './ServiceDetailMobile.css';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import type { Variants } from 'framer-motion';
 import {
     ArrowRight,
@@ -31,6 +32,24 @@ const fadeUp: Variants = {
         y: 0,
         transition: { duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] },
     }),
+};
+
+// The hero visual contains continuous Framer Motion loops. On mobile, mount it
+// only near the viewport; keeping the outer frame preserves the page layout.
+const MobileAwareHeroVisual = ({ Visual }: { Visual: React.ComponentType<{ isHero?: boolean }> }) => {
+    const ref = useRef<HTMLDivElement>(null);
+    const nearViewport = useInView(ref, { margin: '200px' });
+    const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+    useEffect(() => {
+        const query = window.matchMedia('(max-width: 767px)');
+        const update = () => setIsMobile(query.matches);
+        query.addEventListener('change', update);
+        update();
+        return () => query.removeEventListener('change', update);
+    }, []);
+    return <div ref={ref} className="w-full h-full flex items-center justify-center scale-95 sm:scale-100 p-4">
+        {(!isMobile || nearViewport) && <Visual isHero />}
+    </div>;
 };
 
 interface ServiceDetailProps {
@@ -155,9 +174,7 @@ const ServiceDetail = ({ slug: propSlug }: ServiceDetailProps) => {
                             className="relative"
                         >
                             <div className="w-full aspect-[4/3] rounded-2xl bg-[#faf8f5] border border-[#ebe5df] overflow-hidden flex items-center justify-center">
-                                <div className="w-full h-full flex items-center justify-center scale-95 sm:scale-100 p-4">
-                                    <Visual isHero />
-                                </div>
+                                <MobileAwareHeroVisual Visual={Visual} />
                             </div>
                         </motion.div>
                     </div>

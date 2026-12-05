@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { usePauseOffscreenAnimations } from '../../hooks/usePauseOffscreenAnimations';
 import { Link } from 'react-router-dom';
 import {
   Banknote,
@@ -25,6 +26,23 @@ import roomManagementImg from '../../assets/stayease/room-management.png';
 import tenantHomeImg from '../../assets/stayease/tenant-home.png';
 import tenantIssuesImg from '../../assets/stayease/tenant-issues.png';
 import tenantPayRentImg from '../../assets/stayease/tenant-pay-rent.png';
+
+import addTenantMobile from '../../assets/stayease/add-tenant-mobile.webp';
+import loginScreensMobile from '../../assets/stayease/login-screens-mobile.webp';
+import ownerDashboardMobile from '../../assets/stayease/owner-dashboard-mobile.webp';
+import ownerDashboardHeroMobile from '../../assets/stayease/owner-dashboard-hero-mobile.webp';
+import rentTrackingMobile from '../../assets/stayease/rent-tracking-mobile.webp';
+import roomManagementMobile from '../../assets/stayease/room-management-mobile.webp';
+import tenantHomeMobile from '../../assets/stayease/tenant-home-mobile.webp';
+import tenantIssuesMobile from '../../assets/stayease/tenant-issues-mobile.webp';
+import tenantPayRentMobile from '../../assets/stayease/tenant-pay-rent-mobile.webp';
+
+const mobileScreens: Record<string, string> = {
+  [addTenantImg]: addTenantMobile, [loginScreensImg]: loginScreensMobile,
+  [ownerDashboardImg]: ownerDashboardMobile, [rentTrackingImg]: rentTrackingMobile,
+  [roomManagementImg]: roomManagementMobile, [tenantHomeImg]: tenantHomeMobile,
+  [tenantIssuesImg]: tenantIssuesMobile, [tenantPayRentImg]: tenantPayRentMobile,
+};
 
 type RoleTab = 'owner' | 'tenant';
 
@@ -179,6 +197,9 @@ const StayEaseOverview = () => {
   const [isSectionHovered, setIsSectionHovered] = useState<boolean>(false);
   const [openFaq, setOpenFaq] = useState<number>(0);
   const hoverTimerRef = useRef<number | null>(null);
+  const screensRef = useRef<HTMLElement>(null);
+  const tickerRef = usePauseOffscreenAnimations<HTMLDivElement>();
+  const [screensVisible, setScreensVisible] = useState(false);
 
   const stepsList = activeRole === 'owner' ? ownerSteps : tenantSteps;
 
@@ -190,14 +211,38 @@ const StayEaseOverview = () => {
   };
 
   useEffect(() => clearHoverIntent, []);
+  useEffect(() => {
+    const element = screensRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setScreensVisible(entry.isIntersecting), { rootMargin: '200px' });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  // Warm the first alternate tab shortly before the showcase enters view, without
+  // competing with the initial hero download or changing desktop image quality.
+  useEffect(() => {
+    const element = screensRef.current;
+    if (!element || !window.matchMedia('(max-width: 767px)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = loginScreensMobile;
+      if (image.decode) image.decode().catch(() => {});
+      observer.disconnect();
+    }, { rootMargin: '1000px' });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (isSectionHovered) return;
+    if (isSectionHovered || !screensVisible) return;
     const timer = window.setInterval(() => {
       setActiveStepIdx((prev) => (prev + 1) % stepsList.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [isSectionHovered, stepsList.length]);
+  }, [isSectionHovered, screensVisible, stepsList.length]);
 
   const handleRoleChange = (role: RoleTab) => {
     clearHoverIntent();
@@ -292,13 +337,16 @@ const StayEaseOverview = () => {
               <span className="text-xs font-medium text-slate-400">StayEase workspace</span>
               <span className="text-xs font-medium text-slate-400">Owner Dashboard</span>
             </div>
-            <img
-              src={ownerDashboardHeroImg}
-              alt="StayEase Owner Dashboard showing 18 total tenants, 4 rooms available out of 14, ₹54,000 collected, room availability, and recent issues"
-              loading="eager"
-              decoding="sync"
-              className="w-full h-auto object-contain block"
-            />
+            <picture>
+              <source media="(max-width: 767px)" srcSet={ownerDashboardHeroMobile} type="image/webp" />
+              <img
+                src={ownerDashboardHeroImg}
+                alt="StayEase Owner Dashboard showing 18 total tenants, 4 rooms available out of 14, ₹54,000 collected, room availability, and recent issues"
+                loading="eager"
+                decoding="async"
+                className="w-full h-auto object-contain block"
+              />
+            </picture>
           </div>
         </div>
 
@@ -314,7 +362,7 @@ const StayEaseOverview = () => {
       </section>
 
       {/* ─── Horizontal Feature Ticker Strip ─────────────────────────────────── */}
-      <div className="stayease-marquee-wrap w-full bg-white border-y border-slate-200/80 py-4 overflow-hidden">
+      <div ref={tickerRef} className="stayease-marquee-wrap w-full bg-white border-y border-slate-200/80 py-4 overflow-hidden">
         <div className="stayease-marquee-track">
           {[0, 1].map((dupIdx) => (
             <div
@@ -352,6 +400,7 @@ const StayEaseOverview = () => {
 
       {/* ─── 2. Interactive 2-Column Numbered Workflow Showcase ──────────────── */}
       <section
+        ref={screensRef}
         id="product-screens"
         onMouseEnter={() => setIsSectionHovered(true)}
         onMouseLeave={() => {
@@ -487,19 +536,21 @@ const StayEaseOverview = () => {
                   {stepsList.map((step, idx) => {
                     const isActive = idx === activeStepIdx;
                     return (
+                      <picture key={step.src}>
+                      <source media="(max-width: 767px)" srcSet={mobileScreens[step.src]} type="image/webp" />
                       <img
-                        key={step.src}
                         src={step.src}
                         alt={step.alt}
                         aria-hidden={!isActive}
-                        loading="eager"
-                        decoding="sync"
-                        className={`absolute inset-0 w-full h-full object-contain bg-[#0B0F19] p-2 block transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        loading="lazy"
+                        decoding="async"
+                        className={`absolute inset-0 w-full h-full object-contain bg-[#0B0F19] p-2 block transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive
-                            ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-10'
-                            : 'opacity-0 translate-y-2 scale-[0.99] pointer-events-none z-0'
+                            ? 'opacity-100 pointer-events-auto z-10'
+                            : 'opacity-0 pointer-events-none z-0'
                         }`}
                       />
+                      </picture>
                     );
                   })}
                 </div>

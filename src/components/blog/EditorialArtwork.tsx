@@ -42,6 +42,8 @@ export function EditorialArtwork({ post }: { post: BlogPost }) {
   if (!photo) return null;
 
   return (
+    <picture className="contents">
+    <source media="(max-width: 767px)" srcSet={photo.src.replace('/blog-images/', '/blog-images-mobile/').replace(/\.jpg$/, '.webp')} type="image/webp" />
     <img
       src={photo.src}
       alt={photo.alt}
@@ -49,5 +51,6 @@ export function EditorialArtwork({ post }: { post: BlogPost }) {
       loading={post.featured ? 'eager' : 'lazy'}
       decoding="async"
     />
+    </picture>
   );
 }
