@@ -291,9 +291,14 @@ const Navbar = () => {
 
 function App() {
   const location = useLocation();
+  const isContactPage = location.pathname === '/contact';
   return (
     <SmoothScrollProvider>
-      <div className="relative min-h-screen bg-white text-[#1a1816] selection:bg-[#ea7008] selection:text-white font-sans overflow-x-clip">
+      <div
+        className={`relative min-h-screen ${
+          isContactPage ? 'bg-[#FAF9F6]' : 'bg-white'
+        } text-[#1a1816] selection:bg-[#ea7008] selection:text-white font-sans overflow-x-clip`}
+      >
         <TargetCursor
           key={location.pathname}
           targetSelector=".cursor-target, a, button, input, textarea"

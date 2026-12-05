@@ -223,7 +223,7 @@ const ProductsSection = () => (
                 {product.title}
               </h3>
 
-              <p className="text-[#5c544d] text-sm sm:text-base leading-relaxed mb-4">
+              <p className="text-[#5c544d] text-sm sm:text-base leading-relaxed mb-">
                 {product.description}
               </p>
             </div>

@@ -64,6 +64,8 @@
   .fc-bands .fc-services-block .fc-service-tile{min-height:120px;padding:20px 22px;row-gap:18px}
 }
 @media(max-width:767px){
+  .fc-bands .fc-services-block{padding-bottom:1rem}
   .fc-bands .fc-services-block .fc-service-tile{min-height:88px;padding:15px 20px;row-gap:9px}
   .fc-bands .fc-services-block .fc-service-arrow{align-self:center;margin-top:0}
+  .fc-bands .fc-bands-main{padding-top:2rem}
 }
