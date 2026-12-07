@@ -57,17 +57,18 @@
   .services-mobile-process-item > p { margin: 0; padding: 12px 15px 15px; border-top: 1px solid #f1e8df; color: #5c544d; font-size: 13px; line-height: 1.6; }
 }
 
-/* The shared FAQ stays intact; only its Services-page phone layout is tighter. */
+/* The shared FAQ stays intact; only its Services-page phone layout is tuned for breathing room. */
 @media (max-width: 767px) {
   .services-faq { padding-top: 42px; padding-bottom: 42px; }
-  .services-faq .faq-card { padding: 18px; gap: 18px; }
+  .services-faq .faq-card { padding: 20px; gap: 22px; }
   .services-faq .faq-heading { padding-top: 0; }
   .services-faq .faq-heading > span { margin-bottom: 8px; }
   .services-faq .faq-heading h2 { margin-bottom: 9px; }
   .services-faq .faq-heading p { max-width: none; line-height: 1.55; }
-  .services-faq .faq-items { gap: 8px; }
-  .services-faq .faq-item { padding: 8px 11px; }
-  .services-faq .faq-item > button { min-height: 44px; gap: 10px; }
-  .services-faq .faq-item > button > div:first-child { gap: 9px; }
-  .services-faq .faq-answer p { padding: 0; font-size: 13px; line-height: 1.55; }
+  .services-faq .faq-items { display: flex; flex-direction: column; gap: 14px; }
+  .services-faq .faq-items > * + * { margin-top: 0; }
+  .services-faq .faq-item { padding: 20px; }
+  .services-faq .faq-item > button { min-height: 0; gap: 14px; align-items: flex-start; }
+  .services-faq .faq-item > button > div:first-child { gap: 12px; align-items: flex-start; }
+  .services-faq .faq-answer p { padding: 0; font-size: 14px; line-height: 1.625; }
 }

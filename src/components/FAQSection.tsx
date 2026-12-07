@@ -27,16 +27,16 @@ export const FAQSection = ({
           <span className="text-portfolio-gold">questions</span>
         </h2>
         <p className="text-[#a89f91] text-sm leading-relaxed max-w-xs font-normal">
-          Everything you need to know about our engineering standards, timelines, and engagement structure.
+          Clear answers on our engineering process, timelines, and how we work.
         </p>
       </div>
 
       {/* Right Column — Accordion */}
-      <div className="faq-items lg:col-span-8 flex flex-col gap-3 sm:gap-4">
+      <div className="faq-items lg:col-span-8 space-y-3.5 sm:space-y-4">
         {faqs.map((faq, i) => (
           <div
             key={i}
-            className={`faq-item transition-all duration-300 rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-7 border ${
+            className={`faq-item transition-all duration-300 rounded-xl sm:rounded-2xl p-5 sm:p-6 border ${
               openIndex === i
                 ? 'bg-portfolio-gold/[0.08] border-portfolio-gold/50 shadow-[0_4px_20px_rgba(234,112,8,0.12)]'
                 : 'bg-white/[0.03] border-white/10 hover:border-portfolio-gold/45 hover:bg-white/[0.06]'
@@ -46,12 +46,12 @@ export const FAQSection = ({
               type="button"
               aria-expanded={openIndex === i}
               onClick={() => setOpenIndex(openIndex === i ? null : i)}
-              className="w-full flex items-center justify-between gap-4 sm:gap-6 text-left group cursor-target"
+              className="w-full flex items-start justify-between gap-3.5 text-left group cursor-target"
             >
-              <div className="flex items-center gap-3 sm:gap-4">
-                <span className={`${useMainFont ? "font-sans" : "font-mono"} text-xs text-portfolio-gold/80 shrink-0 font-semibold`}>0{i + 1}</span>
+              <div className="flex items-start gap-3 sm:gap-3.5">
+                <span className={`${useMainFont ? "font-sans" : "font-mono"} text-xs text-portfolio-gold/80 shrink-0 font-semibold pt-1`}>0{i + 1}</span>
                 <span
-                  className={`text-sm md:text-base font-semibold leading-snug transition-colors duration-300 ${
+                  className={`text-base sm:text-lg font-semibold leading-snug transition-colors duration-300 ${
                     openIndex === i ? 'text-portfolio-gold' : 'text-white group-hover:text-portfolio-gold'
                   }`}
                 >
@@ -59,7 +59,7 @@ export const FAQSection = ({
                 </span>
               </div>
               <div
-                className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                className={`w-7 h-7 mt-0.5 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
                   openIndex === i
                     ? 'border-portfolio-gold bg-portfolio-gold/20 rotate-45'
                     : 'border-white/20 group-hover:border-portfolio-gold'
@@ -78,10 +78,10 @@ export const FAQSection = ({
             {/* Answer — animated open/close */}
             <div
               className={`faq-answer overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.21,0.45,0.32,0.9)] ${
-                openIndex === i ? 'max-h-[500px] opacity-100 mt-3 sm:mt-4' : 'max-h-0 opacity-0'
+                openIndex === i ? 'max-h-[500px] opacity-100 mt-3 pt-3 border-t border-white/10' : 'max-h-0 opacity-0'
               }`}
             >
-              <p className="text-[#a89f91] text-xs sm:text-sm leading-relaxed pr-4 sm:pr-12 pl-7 sm:pl-8">
+              <p className="text-sm leading-relaxed text-neutral-300 pr-2 sm:pr-8 sm:pl-8">
                 {faq.a}
               </p>
             </div>

@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -6,7 +7,7 @@ import { SEO } from '../components/SEO';
 import { InteractiveGridPattern } from '../components/magicui/interactive-grid-pattern';
 import { cn } from '../lib/utils';
 
-import invoiceHubDashboardImg from '../assets/invoicehub/dashboard.png';
+import { InvoiceHubPreviewVisual } from '../components/InvoiceHubPreviewVisual';
 import stayEaseDashboardImg from '../assets/stayease/owner-dashboard.png';
 
 const fadeUp: Variants = {
@@ -17,21 +18,6 @@ const fadeUp: Variants = {
     transition: { duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
   }),
 };
-
-const InvoiceHubPreviewVisual = () => (
-  <div className="w-full rounded-xl border border-slate-200 bg-white overflow-hidden">
-    <div className="px-3.5 py-2.5 bg-[#f8f6f3] border-b border-slate-200 flex items-center gap-1.5">
-      <span className="w-2 h-2 rounded-full bg-slate-300" />
-      <span className="w-2 h-2 rounded-full bg-slate-300" />
-      <span className="w-2 h-2 rounded-full bg-slate-300" />
-    </div>
-    <img
-      src={invoiceHubDashboardImg}
-      alt="InvoiceHub multi-company GST invoicing dashboard showing total invoices, sales value, and invoice trends"
-      className="w-full h-auto object-contain block"
-    />
-  </div>
-);
 
 const StayEasePreviewVisual = () => (
   <div className="w-full rounded-xl border border-slate-200/90 bg-[#0B0F19] shadow-[0_8px_24px_rgba(0,0,0,0.08)] overflow-hidden">
@@ -62,7 +48,7 @@ const products: {
   highlights: string[];
   ctaLabel: string;
   quoteHref: string;
-  visual: typeof InvoiceHubPreviewVisual;
+  visual: ComponentType;
 }[] = [
   {
     slug: 'https://invoicehub.foremark.in/',
