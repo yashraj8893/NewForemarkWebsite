@@ -58,10 +58,18 @@
 .contact-paper form > :nth-child(-n+2) { grid-column: auto; }
 .contact-paper label { margin: 0 0 6px; color: #514b43; font-size: .875rem; letter-spacing: .025em; line-height: 1.45; }
 .contact-paper :is(input,textarea,select) { display: block; width: 100%; margin: 0; border: 1px solid #dfd4c7; border-radius: 10px; padding: 10px 12px; background: white; color: #151412; box-shadow: none; font: 400 1rem/1.5 var(--font-sans); }
-.contact-paper :is(input,select) { height: 3rem; }
-.contact-paper select { padding-right: 36px; background: #fbfaf8; }
+.contact-paper :is(input,select) { min-height: 3rem; }
+.contact-paper select {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  background: #fbfaf8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .contact-paper select option { color: #151412; background: white; }
-.contact-paper select + div { right: 13px; }
+.contact-paper select + div { right: 0.875rem; }
 .contact-paper select + div svg { width: 13px; }
 .contact-paper textarea { min-height: 7rem; resize: vertical; }
 .contact-paper :is(input,textarea)::placeholder { color: #9c9690; }
@@ -85,6 +93,11 @@
 .contact-paper ::selection { color: #22170d; background: #ffd8b4; }
 @supports (appearance: base-select) {
   .contact-paper select, .contact-paper select::picker(select) { appearance: base-select; }
+  .contact-paper select {
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+  }
   .contact-paper select::picker-icon { display: none; }
   .contact-paper select::picker(select) {
     margin-top: 4px;

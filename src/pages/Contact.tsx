@@ -163,25 +163,27 @@ const ContactPage = () => {
                     />
                   </div>
                   <div className="space-y-1.5 sm:space-y-2">
-                    <label htmlFor="contact-service" className="text-sm uppercase tracking-wide font-semibold text-portfolio-gold block ml-0.5">SERVICE OF INTEREST</label>
+                    <label htmlFor="contact-service" className="text-sm uppercase tracking-wide font-semibold text-portfolio-gold block ml-0.5">
+                      SERVICE OF INTEREST <span className="text-xs font-medium text-[#8a8077]">(OPTIONAL)</span>
+                    </label>
                     <div className="relative">
                       <select
-                      disabled={status === 'sending'}
+                        disabled={status === 'sending'}
                         id="contact-service"
                         name="service"
                         value={selectedService}
                         onChange={(e) => setSelectedService(e.target.value)}
                         style={{ colorScheme: 'light' }}
-                        className="w-full appearance-none bg-[#201d19] border border-white/10 focus:border-portfolio-gold rounded-xl sm:rounded-2xl pl-4 pr-12 sm:pl-6 sm:pr-14 py-3 sm:py-4 text-white text-base focus:outline-none focus:ring-1 focus:ring-portfolio-gold/50 transition-all cursor-pointer [&>option]:bg-[#181512] [&>option]:text-white"
+                        className="w-full appearance-none bg-[#201d19] border border-white/10 focus:border-portfolio-gold rounded-xl sm:rounded-2xl px-4 py-3 pr-10 sm:px-6 sm:pr-12 text-white text-sm sm:text-base leading-normal min-h-12 flex items-center whitespace-nowrap truncate focus:outline-none focus:ring-1 focus:ring-portfolio-gold/50 transition-all cursor-pointer [&>option]:bg-[#181512] [&>option]:text-white"
                       >
-                        <option value="">Select a service (Optional)</option>
+                        <option value="">Select a service</option>
                         {serviceOptions.map((opt) => (
                           <option key={opt.value} value={opt.value}>
                             {opt.label}
                           </option>
                         ))}
                       </select>
-                      <div className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 pointer-events-none text-portfolio-gold/80 flex items-center justify-center">
+                      <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-portfolio-gold/80 flex items-center justify-center">
                         <ChevronDown size={18} strokeWidth={2} />
                       </div>
                     </div>
