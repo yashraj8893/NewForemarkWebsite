@@ -6,22 +6,22 @@ export interface FAQItem {
 export const faqs: FAQItem[] = [
   {
     q: "What kind of projects does Foremark take on?",
-    a: "We architect custom web applications, SaaS platforms, and enterprise automation systems. From venture-backed teams requiring an MVP with production-grade foundations to mature enterprises modernizing legacy architecture."
+    a: "We build custom web apps, SaaS platforms, and business automation systems—from early-stage MVPs to full-scale enterprise software."
   },
   {
     q: "How long does a typical project take?",
-    a: "A marketing flagship or bespoke site typically ships in 1–3 weeks. Full-scale SaaS applications and custom software platforms range between 4–12 weeks. We specify explicit milestones upfront with zero scope ambiguity."
+    a: "Most MVPs and websites launch in 3–6 weeks, while larger SaaS platforms and custom integrations typically take 8–12 weeks."
   },
   {
     q: "Do you work with clients outside India?",
-    a: "Yes. Our client footprint spans India, North America, the UK, and the UAE. We operate with structured async engineering cadences, weekly demo builds, and transparent Slack/Linear channels."
+    a: "Yes. We work with startups and businesses globally across the US, UK, Europe, and the Middle East with async-friendly communication."
   },
   {
     q: "What technologies do you use?",
-    a: "Our core engineering stack comprises React, Next.js, Node.js, TypeScript, PostgreSQL, and Redis, deployed across AWS and Vercel infrastructure. We select tooling strictly based on reliability and scale."
+    a: "Our core stack includes React, Next.js, TypeScript, Node.js, Python, PostgreSQL, and cloud deployments on AWS and Vercel."
   },
   {
     q: "Can you take over an existing codebase?",
-    a: "Yes. We regularly conduct deep architectural audits on inherited codebases to eliminate performance bottlenecks, enforce CI/CD rigor, and remediate technical debt before shipping new features."
+    a: "Yes. We audit your existing code, fix performance or architecture bottlenecks, and ship new features without starting from scratch."
   },
 ];

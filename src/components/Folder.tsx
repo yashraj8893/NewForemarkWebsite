@@ -1240,10 +1240,10 @@ export const Folder: React.FC<FolderProps> = ({
         geometry.book
           ? { ...slot, r: slot.r + (item.rank % 2 ? 7 : -6), s: slot.s * 1.12 }
           : {
-              ...slot,
-              y: slot.y - (geometry.h * 0.8 + geometry.docH * 0.5),
-              r: slot.r + (item.rank % 2 ? 9 : -7)
-            };
+            ...slot,
+            y: slot.y - (geometry.h * 0.8 + geometry.docH * 0.5),
+            r: slot.r + (item.rank % 2 ? 9 : -7)
+          };
       if (introState.phase === 'run') {
         busy = true;
         if (introTime > (introState.opening ? 1.4 : closeAt + 1) / s.speed) introState.phase = 'done';
