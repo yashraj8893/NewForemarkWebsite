@@ -75,7 +75,7 @@ const StayEaseContact = () => {
     setStatus('sending');
     try {
       await submitEnquiry({
-        _subject: `StayEase Demo Request from ${pgName} (${fullName})`,
+        subject: `StayEase Demo Request from ${pgName} (${fullName})`,
         product: 'StayEase PG & Co-Living SaaS',
         fullName,
         pgName,

@@ -70,7 +70,7 @@ const productMenuItems: {
   {
     title: 'InvoiceHub',
     subtitle: 'GST billing, inventory & field sales',
-    href: 'https://invoicehub-website.vercel.app/',
+    href: 'https://invoicehub.foremark.in/',
     external: true,
   },
   {

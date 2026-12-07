@@ -65,7 +65,7 @@ const products: {
   visual: typeof InvoiceHubPreviewVisual;
 }[] = [
   {
-    slug: 'https://invoicehub-website.vercel.app/',
+    slug: 'https://invoicehub.foremark.in/',
     external: true,
     tag: 'FOR RETAILERS & WHOLESALERS',
     subtitle: 'GST Billing, Stock & Field Sales SaaS',

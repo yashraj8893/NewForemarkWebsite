@@ -163,7 +163,7 @@ const homeProducts: {
       category: 'GST Billing & Field Sales',
       description:
         'Multi-company GST invoicing portal with keyboard-fast billing, Salesman Mobile App order sync, van loading lists, and GSTR-1 / 3B exports.',
-      href: 'https://invoicehub-website.vercel.app/',
+      href: 'https://invoicehub.foremark.in/',
       external: true,
       logoSrc: '/images/invoicehub-brand.svg',
     },
