@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { usePauseOffscreenAnimations } from '../hooks/usePauseOffscreenAnimations';
 import './HostingMobile.css';
 import {
   Cloud,
@@ -119,6 +120,7 @@ const journeySteps: JourneyStep[] = [
 ];
 
 export const HostingDeliverablesRoadmap = () => {
+  const sectionRef = usePauseOffscreenAnimations<HTMLElement>();
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
   const [activeMobileIdx, setActiveMobileIdx] = useState<number>(0);
   const tabs = useRef<HTMLDivElement>(null);
@@ -146,7 +148,7 @@ export const HostingDeliverablesRoadmap = () => {
   `;
 
   return (
-    <section className="hosting-roadmap py-20 sm:py-28 relative overflow-hidden bg-transparent select-none">
+    <section ref={sectionRef} className="hosting-roadmap py-20 sm:py-28 relative overflow-hidden bg-transparent select-none">
       {/* Ambient Radial Orange Lighting */}
       <div className="hosting-roadmap-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-gradient-to-r from-[#ea7008]/[0.06] via-[#ea7008]/[0.03] to-transparent blur-[140px] pointer-events-none rounded-full z-0" />
 
@@ -479,6 +481,21 @@ export const HostingDeliverablesRoadmap = () => {
 
         {/* ─── TABLET & MOBILE EXPERIENCE (< 1024px) ─── */}
         <div className="block lg:hidden w-full">
+          {/* The desktop winding road, scaled for a phone without its expensive glow. */}
+          <div className="mobile-road-art" aria-hidden="true">
+            <svg viewBox="0 0 1190 520" role="presentation">
+              <path d={roadPath} fill="none" stroke="#26231f" strokeWidth="46" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={roadPath} fill="none" stroke="#ea7008" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={roadPath} fill="none" stroke="#121110" strokeWidth="30" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={roadPath} fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="10 10" strokeLinecap="round" />
+              <path className="mobile-road-beam" d={roadPath} fill="none" stroke="#ea7008" strokeWidth="4" strokeDasharray="30 190" strokeLinecap="round" />
+              {journeySteps.map((step, i) => <g key={step.id} transform={`translate(${step.stationX} ${step.stationY})`}>
+                <rect x="-22" y="-22" width="44" height="44" rx="8" transform="rotate(45)" fill={i === activeMobileIdx ? '#ea7008' : '#121110'} stroke="#ea7008" strokeWidth="4" />
+                <text x="0" y="7" textAnchor="middle" fill="white" fontSize="20" fontWeight="700">{i + 1}</text>
+              </g>)}
+            </svg>
+          </div>
+
           {/* Milestone Step Selector Buttons */}
           <div ref={tabs} aria-label="Roadmap steps" className="flex items-center justify-start gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none">
             {journeySteps.map((step, idx) => {

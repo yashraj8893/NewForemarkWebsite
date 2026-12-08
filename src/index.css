@@ -385,3 +385,39 @@ html.lenis body {
     filter: none;
   }
 }
+
+/* Compact desktop-inspired artwork on phones, without large filtered layers. */
+@media (max-width: 767px) {
+  .mobile-deliverable-art, .mobile-stack-laptop, .mobile-road-art { width:100%; max-width:380px; margin:0 auto; pointer-events:none; }
+  .mobile-deliverable-art svg, .mobile-stack-laptop svg, .mobile-road-art svg { width:100%; height:auto; display:block; }
+  .mobile-deliverable-art { margin-bottom:-8px; }
+  .mobile-deliverable-block { transition:opacity .25s ease; }
+  .mobile-stack-laptop { margin-top:4px; margin-bottom:4px; }
+  .mobile-road-art { margin:-10px auto 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .mobile-deliverable-block { transition:none; } }
+
+@media (max-width:1023px) {
+  .mobile-deliverable-art, .mobile-road-art { width:100%; max-width:380px; margin-left:auto; margin-right:auto; pointer-events:none; }
+  .mobile-deliverable-art svg, .mobile-road-art svg { display:block; width:100%; height:auto; }
+  .mobile-road-beam { animation: mobile-road-flow 5s linear infinite; }
+}
+@keyframes mobile-road-flow { to { stroke-dashoffset:-220; } }
+@media (prefers-reduced-motion:reduce) { .mobile-road-beam { animation:none; } }
+
+/* A quieter editorial treatment for the mobile deliverable information. */
+@media (max-width:1023px) {
+  .deliverable-mobile-card { text-align:left; background:#fff; border:1px solid #e8dfd5; border-radius:18px; padding:20px; box-shadow:0 8px 24px rgba(39,27,16,.035); }
+  .deliverable-mobile-topline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; }
+  .deliverable-mobile-category { color:#b9560a; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+  .deliverable-mobile-count { color:#8d8176; font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .deliverable-mobile-count span { color:#c9bdb1; padding:0 3px; }
+  .deliverable-mobile-heading { display:flex; align-items:flex-start; gap:12px; }
+  .deliverable-mobile-icon { flex:none; width:40px; height:40px; display:grid; place-items:center; color:#dd6909; background:#fbf3eb; border-radius:10px; }
+  .deliverable-mobile-heading h3 { margin:0; padding-top:2px; color:#171512; font-size:20px; line-height:1.25; letter-spacing:-.025em; font-weight:700; }
+  .deliverable-mobile-description { margin:14px 0 20px; color:#5c544d; font-size:14px; line-height:1.65; }
+  .deliverable-mobile-navigation { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:12px; border-top:1px solid #f0ebe5; }
+  .deliverable-mobile-navigation > span { font-size:12px; color:#82776d; }
+  .deliverable-mobile-navigation button { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 4px 0 12px; color:#b9560a; font-size:13px; font-weight:700; }
+  .deliverable-mobile-navigation button:focus-visible { outline:2px solid #ea7008; outline-offset:3px; }
+}

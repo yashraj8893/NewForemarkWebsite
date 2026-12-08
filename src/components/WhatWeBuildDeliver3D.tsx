@@ -425,6 +425,21 @@ export const WhatWeBuildDeliver3D = () => {
         {/* ─── MOBILE & TABLET RESPONSIVE 3D SHOWCASE (< 1024px) ─── */}
         <div className="lg:hidden flex flex-col gap-6">
           
+          {/* Compact version of the desktop isometric staircase. */}
+          <div className="mobile-deliverable-art" aria-hidden="true">
+            <svg viewBox="0 0 360 132" role="presentation">
+              <path d="M12 119 H348" stroke="#e9ded3" strokeDasharray="4 5" />
+              {deliverablesData.map((item, i) => {
+                const x = 32 + i * 53, h = 26 + i * 10, y = 111 - h;
+                return <g key={item.id} opacity={i === activeMobileIndex ? 1 : .55} className="mobile-deliverable-block">
+                  <polygon points={`${x},${y} ${x+18},${y+10} ${x+18},111 ${x},101`} fill={item.sideLeftColor} />
+                  <polygon points={`${x+18},${y+10} ${x+36},${y} ${x+36},101 ${x+18},111`} fill={item.sideRightColor} />
+                  <polygon points={`${x},${y} ${x+18},${y-10} ${x+36},${y} ${x+18},${y+10}`} fill={item.topColor} stroke={item.strokeColor} strokeWidth=".8" />
+                </g>;
+              })}
+            </svg>
+          </div>
+
           {/* Mobile Phase Pill Carousel Tabs */}
           <div ref={mobileTabsRef} className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none justify-start" aria-label="Deliverable categories">
             {deliverablesData.map((item, idx) => (
@@ -438,7 +453,7 @@ export const WhatWeBuildDeliver3D = () => {
                     : 'bg-white text-[#6b635b] border border-[#ebe5df] hover:border-[#ea7008]/40'
                 }`}
               >
-                {item.number} // {item.category}
+                {item.number}  {item.category}
               </button>
             ))}
           </div>
@@ -456,49 +471,21 @@ export const WhatWeBuildDeliver3D = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.3 }}
-                  className="rounded-3xl border border-[#ebe5df] bg-white p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden text-left"
+                  className="deliverable-mobile-card"
                 >
-                  {/* Subtle Corner Glow */}
-                  <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-[#ea7008]/15 blur-3xl pointer-events-none rounded-full" />
-
-                  {/* Top Bar: Icon + Number Badge */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#ea7008]/10 border border-[#ea7008]/20 text-[#ea7008] flex items-center justify-center">
-                      <Icon size={24} strokeWidth={2.2} />
-                    </div>
-
-                    <span className="text-sm font-bold px-3 py-1 rounded-full bg-[#ea7008]/10 text-[#ea7008] border border-[#ea7008]/25">
-                      STEP {activeItem.number} OF 06
-                    </span>
+                  <div className="deliverable-mobile-topline">
+                    <span className="deliverable-mobile-category">{activeItem.category}</span>
+                    <span className="deliverable-mobile-count">{activeItem.number} <span>/</span> 06</span>
                   </div>
-
-                  {/* Category & Title */}
-                  <span className="text-[11px] text-[#8a8077] uppercase tracking-wider block mb-1">
-                    {activeItem.category}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold font-display text-[#121110] mb-3">
-                    {activeItem.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-[#5c544d] text-base leading-relaxed mb-6">
-                    {activeItem.description}
-                  </p>
-
-                  {/* Bottom Navigation */}
-                  <div className="flex items-center justify-between pt-4 border-t border-[#f2eee9]">
-                    <span className="text-xs text-[#8a8077]">
-                      Pedestal Elevation: Level {activeItem.number}
-                    </span>
-
-                    <button
-                      onClick={() =>
-                        setActiveMobileIndex((prev) => (prev + 1) % deliverablesData.length)
-                      }
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ea7008] hover:text-[#d66205] cursor-pointer"
-                    >
-                      <span>Next Deliverable</span>
-                      <ArrowRight size={14} />
+                  <div className="deliverable-mobile-heading">
+                    <div className="deliverable-mobile-icon"><Icon size={21} strokeWidth={1.8} /></div>
+                    <h3>{activeItem.title}</h3>
+                  </div>
+                  <p className="deliverable-mobile-description">{activeItem.description}</p>
+                  <div className="deliverable-mobile-navigation">
+                    <span>Explore what we build</span>
+                    <button type="button" onClick={() => setActiveMobileIndex((prev) => (prev + 1) % deliverablesData.length)} aria-label={`Next: ${deliverablesData[(activeMobileIndex + 1) % deliverablesData.length].title}`}>
+                      <span>Next</span><ArrowRight size={16} aria-hidden="true" />
                     </button>
                   </div>
                 </motion.div>

@@ -367,6 +367,19 @@ export const TechStackLaptopVisual = () => {
           </div>
         </div>
 
+        {/* A compact laptop echoes the desktop artwork without the overlapping labels. */}
+        <div className="mobile-stack-laptop md:hidden" aria-hidden="true">
+          <svg viewBox="0 0 340 165" role="presentation">
+            <ellipse cx="170" cy="143" rx="145" ry="10" fill="#e9ded3" opacity=".55" />
+            <rect x="47" y="10" width="246" height="125" rx="10" fill="#171512" stroke="#403831" strokeWidth="2" />
+            <rect x="54" y="17" width="232" height="111" rx="5" fill="#0d0c0b" />
+            <circle cx="65" cy="27" r="2" fill="#ea7008" /><circle cx="73" cy="27" r="2" fill="#6b635b" /><circle cx="81" cy="27" r="2" fill="#6b635b" />
+            <path d="M68 47h52 M68 58h36 M68 69h57 M68 80h44 M68 91h65 M68 102h40" stroke="#ea7008" strokeWidth="2" strokeLinecap="round" opacity=".8" />
+            <path d="M126 47h66 M110 58h112 M131 69h75 M118 80h120 M139 91h70 M114 102h90" stroke="#dbd0c4" strokeWidth="2" strokeLinecap="round" opacity=".7" />
+            <path d="M31 135h278l-9 12H40z" fill="#28231f" /><path d="M31 135h278" stroke="#8a8077" />
+          </svg>
+        </div>
+
         {/* On phones, show a lightweight, readable list instead of animated overlapping badges. */}
         <div className="md:hidden w-full max-w-[520px] mt-3 text-left">
           <div className="grid grid-cols-2 gap-2" aria-live="polite">

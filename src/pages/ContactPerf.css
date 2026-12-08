@@ -5,7 +5,7 @@
   color: #151412;
   font-family: var(--font-sans);
 }
-.contact-sheet::before, .contact-board::before {
+.contact-board::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -16,7 +16,6 @@
   border: 1px solid #ffd6b7;
   box-shadow: 0 0 0 32px #fcf6ef99, 0 0 0 68px #fcf6ef55;
 }
-.contact-sheet::before { top: -318px; left: 54%; }
 .contact-kicker, .contact-entry h2 {
   display: block;
   color: #d95b00;
